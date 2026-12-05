@@ -6,7 +6,7 @@
  * - While open and on screen the panels are redrawn every frame (capes, flames, tears); paused otherwise.
  * - Reduced motion: it opens without the slide or the pop, and the panels hold still.
  */
-import { panels, PANEL_LABELS, type Cast } from './postcredits-art';
+import { panels, type Cast } from './postcredits-art';
 import { reducedMotion } from './util';
 
 export function initPostCredits(): void {
@@ -33,7 +33,6 @@ export function initPostCredits(): void {
     const mer = (k: number): string => m.innerHTML.replace(/id="mer-/g, `id="pc${k}-mer-`).replace(/url\(#mer-/g, `url(#pc${k}-mer-`);
     cast = { dot: dot.outerHTML, merlin: [mer(2), mer(4)], far: '' };
     svgs = [...box.querySelectorAll<SVGSVGElement>('.pc__panel svg')];
-    svgs.forEach((s, i) => s.setAttribute('aria-label', PANEL_LABELS[i]));
   };
 
   const draw = (t: number): void => {
