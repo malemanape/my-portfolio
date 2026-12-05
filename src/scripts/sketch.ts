@@ -3,7 +3,9 @@
  * Each plays once, the first time it's properly on screen; CSS runs the draw (.is-drawn).
  * Reduced motion: no draw-in (CSS) and the SMIL motion inside is paused.
  */
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './util';
+
+const reduce = reducedMotion();
 document.querySelectorAll<HTMLElement>('[data-sketch]').forEach((el) => {
   if (reduce) el.querySelector('svg')?.pauseAnimations();
   if (!('IntersectionObserver' in window)) { el.classList.add('is-drawn'); return; }

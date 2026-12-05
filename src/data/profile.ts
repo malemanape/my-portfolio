@@ -13,20 +13,18 @@ export const profile = {
   github: 'malemanape', // also drives the GitHub activity section (pulled at build time)
   linkedin: 'https://www.linkedin.com/in/el-steven/',
   fiverr: 'https://www.fiverr.com/ryuniii', // public seller profile (not the dashboard, which needs a login)
-  resume: '/resume.pdf', // drop your résumé at public/resume.pdf and the download link appears
+  resume: '/resume.pdf', // the download link shows only when this file exists in public/
 } as const;
 
 /**
- * Hero portrait (the second frame of the character intro).
- * Put your photo at public/portrait/steven.jpg (.webp, .avif or .png also work),
- * and optionally a night version at public/portrait/steven-dark.webp for dark mode:
- * head and shoulders, at least 1200px tall. Until that file exists the public
- * site ships without the reveal; `npm run dev` shows a labelled placeholder.
+ * Hero portrait (the second frame of the character intro): public/portrait/<basename>.{avif,webp,jpg,png},
+ * with an optional <basename>-dark version for dark mode. Without a photo the site ships without the
+ * reveal, and `astro dev` shows a labelled placeholder instead.
  */
 export const portrait = {
   basename: 'steven',
   alt: 'Portrait of El. Steven D. Cruz',
-  /** Where your face sits in the photo (CSS object-position). Adjust if the crop cuts your face. */
+  /** Where the face sits in the photo (CSS object-position), so every crop keeps it in frame. */
   focus: '48% 24%',
 };
 
@@ -160,7 +158,7 @@ for (const area of stack) area.skills?.sort((a, b) => b.level - a.level);
 /* ---------- Character file → Training ----------
  * Academy: the BSIT course as a quest board. Major subjects only, by term.
  * status: 'cleared' (done) · 'active' (this semester) · 'locked' (not yet).
- * A quest with `learned` opens to show it; add it once the course is cleared.
+ * A quest with `learned` opens to show it.
  * A quest can point at work it led to with `link`. */
 export type QuestStatus = 'cleared' | 'active' | 'locked';
 export type Quest = {
@@ -245,7 +243,7 @@ export const missions: Mission[] = [
   },
 ];
 
-/* Self-training: what you're teaching yourself. */
+/* Self-training: what El is teaching himself outside class. */
 export const selfTraining: { title: string; note: string }[] = [
   { title: 'AI engineering', note: 'Studying the core concepts first. Merlin came first; a RAG app is my next build.' },
   { title: 'DevOps and cloud', note: 'Containers, deploys and the cloud, with Docker and AWS, alongside the AWS Learning Club.' },
@@ -253,9 +251,8 @@ export const selfTraining: { title: string; note: string }[] = [
 ];
 
 /* ---------- Character file → Writing: the lore archive ----------
- * A few worlds, power systems and OCs made over the years. Keep each hook to one line.
- * Add or remove entries freely; the grid adapts (best at 3 or 6).
- * `link` is optional (a doc, a post, a Fiverr gig sample). */
+ * A few worlds, power systems and OCs made over the years, each with a one-line hook.
+ * The grid adapts to any count; `link` is optional (a doc, a post, a Fiverr gig sample). */
 export type LoreKind = 'universe' | 'power' | 'oc' | 'faction' | 'artifact';
 export type LoreEntry = {
   kind: LoreKind;
@@ -298,8 +295,7 @@ export const lore: LoreEntry[] = [
   },
 ];
 
-/* Sealed files: lore that isn't declassified yet. Only the type shows; the rest stays blacked out.
- * When one is ready, move it into `lore` above as a full entry and drop it from here. */
+/* Sealed files: lore that isn't declassified yet. Only the type shows; the rest stays blacked out. */
 export const sealedFiles: { kind: LoreKind }[] = [{ kind: 'oc' }, { kind: 'faction' }, { kind: 'artifact' }];
 
 /* ---------- Character file → Projects: the episodes. The picked one pops out. ---------- */

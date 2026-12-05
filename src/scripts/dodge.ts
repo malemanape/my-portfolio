@@ -7,6 +7,7 @@
  * The best score is kept in localStorage. It only runs while on screen; reduced motion gets one still frame.
  */
 import { BUGS, CAPE, CATERPILLAR_HEAD, CATERPILLAR_SEG, EL_HIT, EL_LEGS, EL_TOP, FONT, SNAIL_BODY, SNAIL_SHELL, WALKERS, type BugKind } from './dodge-sprites';
+import { reducedMotion } from './util';
 
 const W = 256, H = 96, GROUND = 80, EL_X = 30;
 const GRAVITY = 620, JUMP_V = 222, CUT = 0.45; // a released jump keeps CUT of its rise
@@ -23,8 +24,6 @@ const DARK = ['#0F2328', '#1F4852', '#4FA4B9', '#D6EEF2'];
 type State = 'demo' | 'play' | 'over';
 type Bug = { kind: BugKind; x: number; passed: boolean };
 type Ctx = CanvasRenderingContext2D;
-
-const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const palette = (): string[] => (document.documentElement.dataset.theme === 'dark' ? DARK : LIGHT);
 
 /* ---------- drawing helpers ---------- */
@@ -281,7 +280,7 @@ export function initDodge(root: HTMLElement): void {
     scoreEl.textContent = String(score).padStart(3, '0');
   };
 
-  if (reduceMotion()) {
+  if (reducedMotion()) {
     // one still frame: El mid-jump over a slime
     bugs = [{ kind: 'slime', x: EL_X + 4, passed: false }];
     y = -26; score = 42; state = 'play'; stateT = 10; // just the score, no prompts: there's nothing to click

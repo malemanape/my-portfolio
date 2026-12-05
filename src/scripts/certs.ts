@@ -9,9 +9,9 @@
  *  - /#cert-<slug> opens the Certifications chapter with that certificate unfolded.
  */
 import { flip as flipSound } from './sfx';
+import { reducedMotion } from './util';
 
 const R = 792 / 612; // a certificate's shape (US letter, landscape)
-const reduce = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 type Open = { btn: HTMLElement; dim: HTMLElement; fly: HTMLElement; bar: HTMLElement; flap: HTMLElement; start: string; closing?: boolean };
 let open: Open | null = null;
@@ -51,7 +51,7 @@ function openCert(btn: HTMLElement): void {
   if (!mat) return;
   const from = mat.getBoundingClientRect();
   const to = target();
-  const still = reduce();
+  const still = reducedMotion();
 
   const dim = el('div', 'cw-dim');
   const fly = el('div', 'cw-fly');
@@ -120,7 +120,7 @@ function closeCert(): void {
   if (!open || open.closing) return;
   const o = open;
   o.closing = true;
-  const still = reduce();
+  const still = reducedMotion();
   const T = still ? 150 : 560;
   flipSound();
   o.bar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' });
@@ -197,10 +197,10 @@ export function initCerts(): void {
     addEventListener('resize', edges);
     edges();
     const go = (): void => {
-      if (reduce() || line.scrollWidth <= line.clientWidth) return;
+      if (reducedMotion() || line.scrollWidth <= line.clientWidth) return;
       window.setTimeout(() => plate.matches(':hover, :focus-within') && glide(line, line.scrollWidth - line.clientWidth), 250);
     };
-    const back = (): void => { if (!reduce()) glide(line, 0); };
+    const back = (): void => { if (!reducedMotion()) glide(line, 0); };
     plate.addEventListener('mouseenter', go);
     plate.addEventListener('mouseleave', back);
     plate.addEventListener('focusin', go);
@@ -222,7 +222,7 @@ export function initCerts(): void {
       next.disabled = wall.scrollLeft > wall.scrollWidth - wall.clientWidth - 4;
     };
     const move = (d: number): void => {
-      items[Math.max(0, Math.min(items.length - 1, current() + d))].scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+      items[Math.max(0, Math.min(items.length - 1, current() + d))].scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
     };
     prev.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
@@ -243,7 +243,7 @@ export function initCerts(): void {
       active = -1;
     };
     const play = (i: number): void => {
-      if (i === active || reduce() || !swiping()) return;
+      if (i === active || reducedMotion() || !swiping()) return;
       stop();
       active = i;
       const lines = long(items[i] ?? items[0]);

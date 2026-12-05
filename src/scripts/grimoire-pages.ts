@@ -6,6 +6,7 @@
  * Colours are the site's drawing hex values, so the dark theme remaps them; red marks
  * what's wrong.
  */
+import { clamp, lerp } from './util';
 const INK = '#15130F';
 const RED = '#C8462F';
 const MONO = 'font-family="ui-monospace, Consolas, Menlo, monospace"';
@@ -24,8 +25,6 @@ const wiggle = (x1: number, x2: number, y: number): string => {
 };
 /** The line the quill is writing right now: notebook.ts measures it to put the nib at its end. */
 const writing = (x: number, y: number, s: string, size = 14): string => T(x, y, s, size, 'data-writing');
-const clamp = (x: number, a = 0, b = 1): number => Math.max(a, Math.min(b, x));
-const lerp = (a: number, b: number, p: number): number => a + (b - a) * p;
 const back = (p: number): number => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
 
 /** Where the nib is: on a line being written (x is measured), or a fixed point (a tick). */

@@ -4,6 +4,7 @@
  * The other two need no script: the rock follows aura.ts's run classes in CSS, the ledge just waves.
  */
 import { splash } from './sfx';
+import { reducedMotion } from './util';
 
 export function initDot(): void {
   const desk = document.querySelector<SVGGElement>('[data-dot="desk"]');
@@ -13,7 +14,7 @@ export function initDot(): void {
     desk.classList.add('is-gone');
     splash();
     const hide = (): void => desk.setAttribute('display', 'none');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) hide();
+    if (reducedMotion()) hide();
     else desk.addEventListener('animationend', hide, { once: true });
   });
 }

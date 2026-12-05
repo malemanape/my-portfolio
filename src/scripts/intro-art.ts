@@ -4,6 +4,7 @@
  * Colours are the site's drawing hex values, so the dark theme remaps them like every other drawing
  * (global.css: html[data-theme="dark"] [fill="#15130F"] ...); FAR has no remap, so it is passed in per theme.
  */
+import { lerp } from './util';
 export type Pt = [number, number];
 
 export const INK = '#15130F';
@@ -13,7 +14,6 @@ export const CYAN = '#00789A';
 export const CYAN2 = '#2BA5C6';
 
 export const P = (p: Pt): string => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const lerpPt = (a: Pt, b: Pt, t: number): Pt => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 const smooth = (t: number): number => t * t * (3 - 2 * t);
 export const path3 = (a: Pt, b: Pt, c: Pt, w: number, col: string): string =>
@@ -52,8 +52,8 @@ const LEGS: [Pt, Pt, Pt, Pt][] = [
 const BOB = [-8, 2, -8, 2];
 // the far (left) arm pumps: [elbow, hand] from the shoulder
 const ARM: [Pt, Pt][] = [[[-30, 18], [-52, 0]], [[0, 34], [10, 52]], [[28, 20], [52, 4]], [[0, 34], [-16, 50]]];
-export const STRIDE_S = 0.4;
-export const EL_LEAN = 40;
+const STRIDE_S = 0.4;
+const EL_LEAN = 40;
 
 /** El's height in his own units, feet to the tip of his hair, for sizing him to the screen. */
 export const EL_HEIGHT = 210;

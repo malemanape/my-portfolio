@@ -6,12 +6,12 @@
  * Reduced motion: the name is simply filled.
  */
 import { initDodge } from './dodge';
-const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './util';
 
 function initName(): void {
   const name = document.querySelector<HTMLElement>('[data-footer-name]');
   if (!name) return;
-  if (reduceMotion() || !('IntersectionObserver' in window)) { name.classList.add('is-inked'); return; }
+  if (reducedMotion() || !('IntersectionObserver' in window)) { name.classList.add('is-inked'); return; }
   name.classList.add('is-outline');
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;

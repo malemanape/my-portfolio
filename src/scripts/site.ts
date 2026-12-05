@@ -35,9 +35,10 @@ import { initLost } from './lost';
 import { initTheme } from './theme';
 import { initIntro } from './intro';
 import { initPostCredits } from './postcredits';
+import { REDUCE_MOTION, reducedMotion } from './util';
 
 const reduceMotion = (): boolean =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  reducedMotion();
 
 function initReveals(): void {
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
@@ -175,7 +176,7 @@ function glide(item: HTMLDetailsElement, open: boolean, openMs = 620, closeMs = 
 /** Any other <details data-glide> (like the course quest board) glides too. */
 function initGlideDetails(): void {
   if (!('animate' in HTMLElement.prototype)) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.matchMedia(REDUCE_MOTION);
   document.querySelectorAll<HTMLDetailsElement>('details[data-glide]').forEach((item) => {
     const summary = item.querySelector(':scope > summary');
     summary?.addEventListener('click', (e) => {
@@ -199,7 +200,7 @@ function initCharacterFile(): void {
     });
   });
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.matchMedia(REDUCE_MOTION);
   if (!('animate' in HTMLElement.prototype)) return;
 
   // From here JS runs the accordion, so the panel height can glide instead of snap.
@@ -399,7 +400,7 @@ function initProjectLinks(): void {
   const summary = projects?.querySelector<HTMLElement>(':scope > summary');
   if (!projects || !summary) return;
   const isClosed = (): boolean => !projects.open || projects.classList.contains('is-closing');
-  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smooth = !reducedMotion();
   const pick = (id: string | null): void => {
     if (id) projects.querySelector<HTMLButtonElement>(`[data-pick="${id}"]`)?.click();
   };

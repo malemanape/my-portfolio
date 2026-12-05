@@ -4,10 +4,11 @@
  * faster, when you hover a card. Screen readers get the full text (sr-only copy).
  * Reduced motion: the text just shows.
  */
+import { reducedMotion } from './util';
 export function initTyping(): void {
   const row = document.querySelector<HTMLElement>('.gh-repos');
   const typed = Array.from(document.querySelectorAll<HTMLElement>('[data-type]'));
-  if (!row || !typed.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!row || !typed.length || reducedMotion()) return;
 
   const runs = new WeakMap<HTMLElement, number>();
   const type = (el: HTMLElement, speed: number, delay = 0): void => {

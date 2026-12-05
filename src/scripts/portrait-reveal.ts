@@ -12,6 +12,7 @@
  * Reduced motion: no peek, the click swaps the two images instantly.
  * Touch: no hover; a tap toggles (the browser sends no click for a scroll).
  */
+import { REDUCE_MOTION, clamp } from './util';
 
 type Mode = 'idle' | 'peek' | 'opening' | 'open' | 'closing';
 
@@ -23,7 +24,6 @@ const FOLLOW = 0.2; // how quickly the window chases the pointer, per frame
 const GROW = 0.22; // how quickly the window opens/closes while peeking
 
 const easeInOut = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 
 export function initPortraitReveal(): void {
   const panel = document.querySelector<HTMLElement>('[data-portrait-reveal]');
@@ -32,7 +32,7 @@ export function initPortraitReveal(): void {
   const portrait = document.getElementById('hero-portrait');
   if (!panel || !inkBtn || !photoBtn || !portrait) return;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotion = window.matchMedia(REDUCE_MOTION);
 
   let mode: Mode = 'idle';
   let cx = 0; // window centre, px inside the panel

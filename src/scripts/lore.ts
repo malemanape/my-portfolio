@@ -5,7 +5,7 @@
  * archive's Declassified count goes up. A character's quote types itself out.
  * Sealed files never open: they shake and stay shut.
  */
-const reduce = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './util';
 
 /**
  * Types a line out letter by letter, with a caret that blinks a moment, then goes.
@@ -14,7 +14,7 @@ const reduce = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').mat
  */
 function typeOut(el: HTMLElement): void {
   const text = el.textContent ?? '';
-  if (reduce() || !text) return;
+  if (reducedMotion() || !text) return;
   const typed = document.createElement('span');
   const caret = document.createElement('span');
   const rest = document.createElement('span');
@@ -61,7 +61,7 @@ export function initLore(): void {
 
   document.querySelectorAll<HTMLElement>('[data-sealed]').forEach((file) => {
     const deny = (): void => {
-      if (reduce()) return;
+      if (reducedMotion()) return;
       file.classList.remove('is-denied');
       void file.offsetWidth; // restart the shake
       file.classList.add('is-denied');

@@ -6,7 +6,8 @@
  * - While open and on screen the panels are redrawn every frame (capes, flames, tears); paused otherwise.
  * - Reduced motion: it opens without the slide or the pop, and the panels hold still.
  */
-import { panels, PANEL_LABELS, type Cast } from './postcredits-art';
+import { panels, type Cast } from './postcredits-art';
+import { reducedMotion } from './util';
 
 export function initPostCredits(): void {
   const btn = document.querySelector<HTMLButtonElement>('[data-pc-btn]');
@@ -18,7 +19,6 @@ export function initPostCredits(): void {
   btn.hidden = false;
 
   const root = document.documentElement;
-  const still = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cast: Cast | null = null, svgs: SVGSVGElement[] = [];
   let raf = 0, onScreen = false, t0 = 0;
 
@@ -33,7 +33,6 @@ export function initPostCredits(): void {
     const mer = (k: number): string => m.innerHTML.replace(/id="mer-/g, `id="pc${k}-mer-`).replace(/url\(#mer-/g, `url(#pc${k}-mer-`);
     cast = { dot: dot.outerHTML, merlin: [mer(2), mer(4)], far: '' };
     svgs = [...box.querySelectorAll<SVGSVGElement>('.pc__panel svg')];
-    svgs.forEach((s, i) => s.setAttribute('aria-label', PANEL_LABELS[i]));
   };
 
   const draw = (t: number): void => {
@@ -52,7 +51,7 @@ export function initPostCredits(): void {
   };
   const play = (): void => {
     cancelAnimationFrame(raf); raf = 0;
-    if (still()) { draw(0.6); return; }
+    if (reducedMotion()) { draw(0.6); return; }
     if (btn.getAttribute('aria-expanded') === 'true' && onScreen) raf = requestAnimationFrame(loop);
   };
 
@@ -67,8 +66,8 @@ export function initPostCredits(): void {
       t0 = performance.now();
       draw(0);
       // bring the strip into view once it has slid open (the grid-template-rows transition in global.css)
-      const show = (): void => box.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'nearest' });
-      if (still()) show();
+      const show = (): void => box.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      if (reducedMotion()) show();
       else {
         const onEnd = (e: TransitionEvent): void => {
           if (e.target !== box) return;

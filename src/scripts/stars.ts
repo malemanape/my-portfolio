@@ -4,8 +4,9 @@
  * Character card, GitHub activity and Contact sections ([data-stars] layers).
  * Only runs while that section is on screen; off with reduced motion.
  */
+import { reducedMotion } from './util';
 export function initStars(): void {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (reducedMotion()) return;
   if (!('IntersectionObserver' in window) || !('animate' in HTMLElement.prototype)) return;
 
   document.querySelectorAll<HTMLElement>('[data-stars]').forEach((layer) => {

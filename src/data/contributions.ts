@@ -1,6 +1,6 @@
 /**
- * The GitHub activity section: your contribution calendar for the last year,
- * plus your most recently pushed repos.
+ * The GitHub activity section: the contribution calendar for the last year,
+ * plus the most recently pushed repos.
  *
  * At build time this reads the public contribution calendar from
  * github.com/users/<username>/contributions (no token needed). If the username
@@ -102,11 +102,11 @@ export async function getCalendar(): Promise<Calendar> {
   }
 }
 
-/* ---------- Latest pushes: your most recently updated public repos ---------- */
+/* ---------- Latest pushes: the most recently updated public repos ---------- */
 export type Repo = { name: string; url: string; description: string | null; language: string | null; pushed: string };
 
 /**
- * Reads your public repos from the GitHub API at build time, newest push first,
+ * Reads the public repos from the GitHub API at build time, newest push first,
  * skipping forks, archived repos and the profile README repo. Works without a
  * token; GITHUB_TOKEN only avoids rate limits. If GitHub can't be reached it
  * returns an empty list and the row simply doesn't show.

@@ -4,9 +4,10 @@
  * Timing matches .stat__seg--on in global.css: area delay + 70ms per segment.
  * Reduced motion: the numbers just show the level.
  */
+import { reducedMotion } from './util';
 export function initStackBars(): void {
   const chapter = document.querySelector<HTMLDetailsElement>('details[data-chapter="stack"]');
-  if (!chapter || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!chapter || reducedMotion()) return;
   let timers: number[] = [];
   chapter.addEventListener('toggle', () => {
     timers.forEach((t) => window.clearTimeout(t));

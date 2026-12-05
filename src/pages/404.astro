@@ -28,7 +28,7 @@ const CAPE = 'M132 140 C122 180 120 222 124 262 C150 272 172 252 198 258 C224 26
         <p class="lost__more">Or jump to <a href="/#projects">Projects</a>, <a href="/#about">About me</a> or <a href="/#contact">Contact</a>.</p>
       </div>
 
-      <button class="lost__art" type="button" aria-label="El, lost on the mountain with his map upside down. Press to help him turn it around." data-lost>
+      <button class="lost__art" type="button" aria-describedby="lost-scene" data-lost>
         <svg viewBox="0 0 440 400" aria-hidden="true">
           <defs><pattern id="lost-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill={INK}></circle></pattern></defs>
           <!-- the mountain, the trail, the summit flag he's missing -->
@@ -78,6 +78,7 @@ const CAPE = 'M132 140 C122 180 120 222 124 262 C150 272 172 252 198 258 C224 26
         </svg>
         <span class="lost__caption" aria-live="polite" data-lost-caption>Press El to help him out.</span>
       </button>
+      <span id="lost-scene" class="sr-only">El is lost on the mountain, holding his map upside down.</span>
     </div>
 
     <div class="lost__game">

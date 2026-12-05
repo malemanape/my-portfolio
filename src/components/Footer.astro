@@ -1,4 +1,5 @@
 ---
+import { PANEL_LABELS } from '../scripts/postcredits-art';
 /**
  * The end of the episode:
  * - the name, drawn as an outline that fills with ink when you reach it; hover it
@@ -86,7 +87,7 @@ const { game = true } = Astro.props;
         <p class="pc__label" aria-hidden="true">Post-credits scene <i></i> <small>Meanwhile, back at the intro…</small></p>
         <div class="pc__strip">
           {[0, 1, 2, 3].map((i) => (
-            <div class="pc__panel" style={`--i:${i}`}><svg viewBox="0 0 320 260" role="img"></svg></div>
+            <div class="pc__panel" style={`--i:${i}`}><svg viewBox="0 0 320 260" role="img" aria-label={PANEL_LABELS[i]}></svg></div>
           ))}
         </div>
       </div>
