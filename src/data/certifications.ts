@@ -1,15 +1,7 @@
 /**
  * Certifications: the trophy wall in the Character file (CertWall.astro).
- *
- * To add one:
- *  1. Put a picture of the certificate in src/assets/certs/ (PNG, JPG or WebP, any size:
- *     Astro resizes and converts it at build time). From a PDF, export or screenshot page one.
- *  2. Add a line at the END of the list below (oldest first). The wall shows the newest first,
- *     marks it NEW, numbers every cert, and updates the "earned" count on its own.
- *
- * `link` is where the ↗ goes: the issuer's own verification page (Anthropic Academy's are on
- * verify.skilljar.com, Credly for exams), so anyone can check the certificate is real.
- * A square badge (Credly's are) gets `fit: 'contain'`, so the whole badge shows instead of being cropped.
+ * Listed oldest first; the wall shows the newest first, marks it NEW, numbers every cert and
+ * counts them. `link` is the issuer's own verification page, so anyone can check a cert is real.
  */
 import type { ImageMetadata } from 'astro';
 import claude101 from '../assets/certs/claude-101.png';

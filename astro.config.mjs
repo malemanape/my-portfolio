@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   // The live address, for canonical links and social cards. On Vercel this is the
-  // project's production domain (your custom domain if you add one, else *.vercel.app),
+  // project's production domain (a custom domain when one is set, else *.vercel.app),
   // set automatically at build time. Locally it falls back to the dev server.
   site: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
