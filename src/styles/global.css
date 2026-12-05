@@ -1016,7 +1016,7 @@ html.js .hero__card:not(.is-flipped) .hero__card-face--back, html.js .hero__card
   border: 0; border-bottom: var(--ink-line) solid var(--ink); text-decoration: none;
 }
 .contact__link:active { transform: translateY(1px); }
-/* the logo sits in an ink-outlined square; on hover the square fills and the logo flips to ivory */
+/* the logo sits in an ink-outlined square; on hover the square fills with ink and the logo takes the page colour, so it inverts in both themes */
 .contact__icon {
   width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
   border: 3px solid var(--ink); background: var(--paper); color: var(--ink);
@@ -1024,7 +1024,7 @@ html.js .hero__card:not(.is-flipped) .hero__card-face--back, html.js .hero__card
 }
 .contact__icon .tech-icon--lg { width: 26px; height: 26px; }
 .contact__icon .tech-icon--tile { border: 0; width: auto; height: auto; font-size: 20px; font-stretch: 80%; letter-spacing: -0.02em; }
-.contact__link:hover .contact__icon, .contact__link:focus-visible .contact__icon { background: var(--panel-bg); color: var(--on-panel); }
+.contact__link:hover .contact__icon, .contact__link:focus-visible .contact__icon { background: var(--ink); color: var(--ivory); }
 .contact__name { font-size: 36px; line-height: 38px; font-weight: 700; font-stretch: 80%; letter-spacing: -0.01em; }
 .contact__plain { margin: 0; font-size: 16px; line-height: 24px; color: var(--muted); }
 .contact__addr { color: var(--ink); font-weight: 600; user-select: all; }
