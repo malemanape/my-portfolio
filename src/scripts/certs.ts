@@ -35,9 +35,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   if (text) n.textContent = text;
   return n;
 }
-function picture(src: string): HTMLElement {
+function picture(src: string, fit?: string): HTMLElement {
   const inner = el('div', 'cw-fly__inner');
-  const img = el('img');
+  const img = el('img', fit === 'contain' ? 'is-contain' : undefined);
   img.src = src;
   img.alt = '';
   inner.append(img);
@@ -46,7 +46,7 @@ function picture(src: string): HTMLElement {
 
 function openCert(btn: HTMLElement): void {
   if (open) return;
-  const { full = '', title = '', meta = '', link = '#', slug = '' } = btn.dataset;
+  const { full = '', title = '', meta = '', link = '#', slug = '', fit } = btn.dataset;
   const mat = btn.querySelector<HTMLElement>('.cw__mat');
   if (!mat) return;
   const from = mat.getBoundingClientRect();
@@ -56,10 +56,10 @@ function openCert(btn: HTMLElement): void {
   const dim = el('div', 'cw-dim');
   const fly = el('div', 'cw-fly');
   const bot = el('div', 'cw-fly__half cw-fly__half--bot');
-  bot.append(picture(full));
+  bot.append(picture(full, fit));
   const flap = el('div', 'cw-fly__flap');
   const front = el('div', 'cw-fly__half');
-  front.append(picture(full));
+  front.append(picture(full, fit));
   flap.append(front, el('div', 'cw-fly__back'));
   const shadow = el('div', 'cw-fly__shadow');
   const crease = el('div', 'cw-fly__crease');

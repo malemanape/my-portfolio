@@ -2594,6 +2594,7 @@ html::-webkit-scrollbar-corner { background: var(--sand); }
 .cw__frame:hover .cw__tape--l, .cw__frame:focus-visible .cw__tape--l { transform: rotate(-34deg) translate(-12px, -12px); }
 .cw__mat { display: block; background: #FBF8F1; padding: 14px; border: 2px solid #15130F; transition: opacity 150ms; }
 .cw__img { display: block; width: 100%; height: auto; aspect-ratio: 792 / 612; object-fit: cover; border: 1px solid #D8CEBC; }
+.cw__img--contain { object-fit: contain; background: #FBF8F1; }
 .cw__frame.is-empty { background: #1E1A16; }
 .cw__frame.is-empty .cw__mat { opacity: 0; }
 /* the label: a little plaque screwed to the wall; every one the same size, long text glides on hover */
@@ -2647,6 +2648,7 @@ html::-webkit-scrollbar-corner { background: var(--sand); }
 .cw-fly__inner { position: absolute; left: 0; width: 100%; height: 200%; padding: 3%; box-sizing: border-box; }
 .cw-fly__half--bot > .cw-fly__inner { top: -100%; }
 .cw-fly__inner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cw-fly__inner img.is-contain { object-fit: contain; } /* square badges show whole, as on the wall */
 .cw-fly__crease { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgb(21 19 15 / 0.35); z-index: 2; }
 .cw-fly__shadow { position: absolute; inset: 0; box-shadow: 14px 14px 0 #00789A; opacity: 0; }
 .cw-bar { position: fixed; z-index: 202; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #F4EFE4; opacity: 0; }
