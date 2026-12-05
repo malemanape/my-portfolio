@@ -93,6 +93,7 @@ export type StackArea = {
   skills?: Skill[];                          // bars, for the ones worth a level
   items?: { text: string }[];
   groups?: { label: string; items: string[]; iconsOnly?: boolean }[]; // labelled rows, e.g. "Hosting: Vercel · Render"; iconsOnly shows just the logos
+  focus?: { items: string[]; note: string }; // what's being sharpened right now: an info button on the area opens it
 };
 export const stack: StackArea[] = [
   {
@@ -108,6 +109,7 @@ export const stack: StackArea[] = [
       { name: 'Rust', level: 5, note: 'Merlin runs on it, through Tauri' },
     ],
     groups: [{ label: 'Others', items: ['C', 'C++', 'C#', 'Go', 'Ruby', 'Dart', 'PHP', 'Bash'], iconsOnly: true }],
+    focus: { items: ['Java', 'Python', 'Rust', 'TypeScript'], note: 'The four I’m going deeper on right now.' },
   },
   {
     id: 'web', title: 'Frontend', line: 'What runs on screen',
