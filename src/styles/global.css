@@ -1611,6 +1611,23 @@ html[data-theme="dark"] .card__fact--hi .card__face::after { background: radial-
 .area__group:last-child { border-bottom: 2px solid var(--ink-2); }
 .area__group dt { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #BDB4A6; }
 .area__group--logos dt { align-self: center; }
+.area__group--tip { grid-template-columns: 92px 1fr auto; }
+
+/* the focus tip: an info button at the end of a Stack row, opening a small paper card above it */
+.focus-tip { position: relative; align-self: center; }
+.focus-tip__btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: #BDB4A6; cursor: var(--cursor-hand, pointer); transition: color 150ms, transform 150ms; }
+.focus-tip__btn svg { width: 24px; height: 24px; }
+.focus-tip__btn:hover, .focus-tip:focus-within .focus-tip__btn, .focus-tip.is-open .focus-tip__btn { color: #2BA5C6; transform: scale(1.12); }
+.focus-tip__pop { position: absolute; right: -6px; bottom: calc(100% + 12px); z-index: 5; width: max-content; max-width: min(300px, 80vw); padding: 14px 16px 16px;
+  background: #FBF8F1; color: #15130F; border: 3px solid #15130F; box-shadow: 6px 6px 0 #00789A;
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 0s linear 160ms; }
+.focus-tip__pop::after { content: ''; position: absolute; right: 16px; top: 100%; border: 9px solid transparent; border-top-color: #15130F; }
+.focus-tip:hover .focus-tip__pop, .focus-tip:focus-within .focus-tip__pop, .focus-tip.is-open .focus-tip__pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.focus-tip__label { margin: 0 0 10px; font-size: 12px; line-height: 1; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #00789A; }
+.focus-tip__list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+.focus-tip__list li { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 700; }
+.focus-tip__note { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: #4A453E; }
+@media (prefers-reduced-motion: reduce) { .focus-tip__btn, .focus-tip__pop { transition: none; } }
 .area__group dd { font-size: 18px; line-height: 26px; font-weight: 600; }
 /* logos: monochrome, they take the text colour so the page stays two-tone */
 .tech { display: inline-flex; align-items: center; gap: 10px; }
@@ -1645,6 +1662,11 @@ html[data-theme="dark"] .card__fact--hi .card__face::after { background: radial-
   .area__items { gap: 10px var(--s-200); }
   .area__items li { font-size: 18px; line-height: 26px; }
   .area__group--logos { grid-template-columns: 1fr; gap: 10px; }
+  /* the label above its logos; the focus tip sits on the label's line, at the right */
+  .area__group--tip { grid-template-columns: 1fr auto; }
+  .area__group--tip dt { grid-column: 1; grid-row: 1; }
+  .area__group--tip .focus-tip { grid-column: 2; grid-row: 1; margin: -8px -8px -8px 0; }
+  .area__group--tip dd { grid-column: 1 / -1; }
   .area__group dd { gap: 8px var(--s-200); }
   .area .stat { grid-template-columns: 136px 1fr; gap: var(--s-200); }
   .area .stat__name { font-size: 18px; line-height: 26px; }

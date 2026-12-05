@@ -19,6 +19,7 @@
 import Arrow from './Arrow.astro';
 import StackIcon from './StackIcon.astro';
 import TechIcon from './TechIcon.astro';
+import FocusTip from './FocusTip.astro';
 import EpisodeArt from './EpisodeArt.astro';
 import KadugoDemo from './KadugoDemo.astro';
 import MerlinDemo from './MerlinDemo.astro';
@@ -132,8 +133,8 @@ const peekLogos = ['Java', 'Python', 'TypeScript', 'React', 'Astro', 'Spring Boo
                   {area.id === 'design' && <PlanningSketch />}
                   {area.groups && (
                     <dl class="area__groups">
-                      {area.groups.map((g) => (
-                        <div class:list={['area__group', { 'area__group--logos': g.iconsOnly }]}>
+                      {area.groups.map((g, gi) => (
+                        <div class:list={['area__group', { 'area__group--logos': g.iconsOnly, 'area__group--tip': area.focus && gi === area.groups!.length - 1 }]}>
                           <dt>{g.label}</dt>
                           {g.iconsOnly ? (
                             <dd class="logo-row">
@@ -144,6 +145,7 @@ const peekLogos = ['Java', 'Python', 'TypeScript', 'React', 'Astro', 'Spring Boo
                           ) : (
                             <dd>{g.items.map((t) => <span class="tech tech--sm"><TechIcon name={t} size="sm" />{t}</span>)}</dd>
                           )}
+                          {area.focus && gi === area.groups!.length - 1 && <FocusTip id={`focus-${area.id}`} area={area.title} focus={area.focus} />}
                         </div>
                       ))}
                     </dl>

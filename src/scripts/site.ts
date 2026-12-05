@@ -35,6 +35,7 @@ import { initLost } from './lost';
 import { initTheme } from './theme';
 import { initIntro } from './intro';
 import { initPostCredits } from './postcredits';
+import { initFocusTips } from './focus-tip';
 import { REDUCE_MOTION, reducedMotion } from './util';
 
 const reduceMotion = (): boolean =>
@@ -503,6 +504,7 @@ export function initSite(): void {
   initContact();
   initFooter();
   initPostCredits();
+  initFocusTips();
   initCard();
   initStars();
   initProjectLinks();

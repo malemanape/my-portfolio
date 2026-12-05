@@ -1,0 +1,27 @@
+---
+/**
+ * An info button that opens a small card: what's being sharpened right now in a Stack area.
+ * Opens on hover and keyboard focus (CSS), and toggles on click or tap (focus-tip.ts), so it works
+ * with a mouse, a keyboard or a finger, and still opens without JavaScript.
+ */
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+  id: string;
+  area: string;
+  focus: { items: string[]; note: string };
+}
+const { id, area, focus } = Astro.props;
+---
+<div class="focus-tip" data-focus-tip>
+  <button type="button" class="focus-tip__btn" aria-expanded="false" aria-controls={id} aria-label={`What I'm focusing on in ${area}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.4"></circle><path d="M12 10.5V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="7.2" r="1.6" fill="currentColor"></circle></svg>
+  </button>
+  <div class="focus-tip__pop" id={id} role="note">
+    <p class="focus-tip__label">Now focusing on</p>
+    <ul class="focus-tip__list">
+      {focus.items.map((t) => <li><TechIcon name={t} />{t}</li>)}
+    </ul>
+    <p class="focus-tip__note">{focus.note}</p>
+  </div>
+</div>
