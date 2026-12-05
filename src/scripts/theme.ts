@@ -23,8 +23,9 @@ export function initTheme(): void {
 
   const render = (): void => {
     const dark = current() === 'dark';
-    btn?.setAttribute('aria-pressed', String(dark));
-    if (label) label.textContent = dark ? 'Dark' : 'Light';
+    const name = dark ? 'Dark' : 'Light';
+    btn?.setAttribute('aria-label', `Theme: ${name}`); // the spoken name includes the word on screen
+    if (label) label.textContent = name;
     meta.forEach((m) => { m.content = dark ? '#12110E' : '#F4EFE4'; });
   };
   const apply = (t: Theme): void => { document.documentElement.dataset.theme = t; render(); };
