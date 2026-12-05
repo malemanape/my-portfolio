@@ -1,0 +1,20 @@
+---
+/**
+ * A taped-off "under construction" lot, in the style of the GitHub profile's WIP strip:
+ * two hazard tapes sliding opposite ways around a paper label with a blinking dot.
+ */
+interface Props {
+  title: string;
+  note: string;
+}
+const { title, note } = Astro.props;
+---
+<div class="lot" role="note">
+  <span class="lot__tape lot__tape--a" aria-hidden="true"></span>
+  <span class="lot__tape lot__tape--b" aria-hidden="true"></span>
+  <div class="lot__card">
+    <span class="lot__dot" aria-hidden="true"></span>
+    <p class="lot__title">{title}</p>
+    <p class="lot__note">{note}</p>
+  </div>
+</div>

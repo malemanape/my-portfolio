@@ -309,6 +309,12 @@ export type Episode = {
   facts: { label: string; value: string }[];
   links: { href: string; label: string }[];
 };
+/* Under the episodes: a taped-off lot for the projects not on show yet. */
+export const projectsWip = {
+  title: 'More episodes under construction',
+  note: 'being rebuilt and polished before they air',
+};
+
 export const episodes: Episode[] = [
   {
     id: 'merlin', title: 'Merlin',

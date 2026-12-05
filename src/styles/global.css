@@ -1903,6 +1903,22 @@ html:not(.js) .dossier__stamp { display: none; }
 /* ---------- Projects: the peak ---------- */
 /* desktop: the episode list on the left, the stage (demo, then the write-up) on the right */
 .eps { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--s-700); align-items: start; }
+
+/* under the episodes: a taped-off lot for the projects not on show yet (the GitHub profile's WIP strip) */
+.lot { position: relative; margin-top: var(--s-500); padding: 30px 0; overflow: hidden; }
+.lot__tape { position: absolute; left: -20px; right: -20px; height: 18px; background: #F4EFE4;
+  background-image: repeating-linear-gradient(-45deg, #2BA5C6 0 12px, transparent 12px 24px); background-size: 34px 18px; }
+.lot__tape--a { top: 6px; transform: rotate(-0.8deg); animation: lot-slide 2.4s linear infinite; }
+.lot__tape--b { bottom: 6px; transform: rotate(0.6deg); animation: lot-slide 2.4s linear infinite reverse; }
+@keyframes lot-slide { to { background-position: 34px 0; } }
+.lot__card { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; width: max-content; max-width: calc(100% - 24px);
+  margin: 0 auto; padding: 14px 28px 14px 20px; background: #FBF8F1; color: #15130F; border: 3px solid #15130F; box-shadow: 6px 6px 0 #00789A; }
+.lot__dot { width: 12px; height: 12px; border-radius: 50%; background: #00789A; animation: lot-blink 1.2s steps(1) infinite; }
+@keyframes lot-blink { 50% { opacity: 0.15; } }
+.lot__title { margin: 0; font-size: 30px; line-height: 1; font-weight: 800; font-stretch: 70%; letter-spacing: 0.01em; text-transform: uppercase; }
+.lot__note { grid-column: 2; margin: 0; font: 13px/1.4 ui-monospace, Consolas, Menlo, monospace; color: #5E574D; }
+@media (max-width: 959px) { .lot__title { font-size: 22px; } .lot__card { padding: 12px 16px; } .lot__note { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .lot__tape, .lot__dot { animation: none; } }
 .pop { position: relative; }
 .pop__shadow {
   position: absolute; inset: 14px -14px -14px 14px;

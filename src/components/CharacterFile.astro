@@ -26,11 +26,12 @@ import MerlinDemo from './MerlinDemo.astro';
 import ThriftbiteDemo from './ThriftbiteDemo.astro';
 import LoreIcon from './LoreIcon.astro';
 import CertWall from './CertWall.astro';
+import ConstructionLot from './ConstructionLot.astro';
 import ChapterIcon from './ChapterIcon.astro';
 import PlanningSketch from './PlanningSketch.astro';
 import OtherverseMap from './OtherverseMap.astro';
 import { certs } from '../data/certifications';
-import { stack, episodes, profile, lore, sealedFiles, course, missions, selfTraining } from '../data/profile';
+import { stack, episodes, projectsWip, profile, lore, sealedFiles, course, missions, selfTraining } from '../data/profile';
 
 const loreKind = { universe: 'Universe', power: 'Power system', oc: 'Character', faction: 'Faction', artifact: 'Artifact' } as const;
 // the archive's first year, from the files themselves ("Since 2021" → 2021)
@@ -394,6 +395,7 @@ const peekLogos = ['Java', 'Python', 'TypeScript', 'React', 'Astro', 'Spring Boo
                 ))}
               </div>
             </div>
+            <ConstructionLot title={projectsWip.title} note={projectsWip.note} />
           </div>
         )}
         {ch.id === 'certs' && (
