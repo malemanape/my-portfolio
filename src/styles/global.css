@@ -149,7 +149,7 @@ button { font: inherit; color: inherit; }
   line-height: 0.88;
   text-wrap: balance;
 }
-.h-section { font-size: clamp(64px, 8.9vw, 128px); }
+.h-section { font-size: clamp(min(64px, 17.5vw), 8.9vw, 128px); } /* below ~366px the floor shrinks too, so one long word ("Character") still fits */
 .lede { font-size: 20px; line-height: 28px; text-wrap: pretty; }
 
 /* ---------- the arrow link (hero, projects, 404) ---------- */
@@ -953,7 +953,7 @@ html.js .hero__card:not(.is-flipped) .hero__card-face--back, html.js .hero__card
 .gm-puddle { position: absolute; left: 118px; top: 178px; width: 370px; height: 148px; overflow: visible; opacity: 0; pointer-events: none; transform-origin: 92% 12%; z-index: 1; }
 
 /* things that burst out of the page: errors, to-do slips, the stamp */
-.gm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.gm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow-x: clip; }
 .gm-fly { --up: clamp(1, calc(0.66 / var(--s)), 1.6); position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: calc(12px * var(--up)) ui-monospace, Consolas, Menlo, monospace; will-change: transform, opacity; }
 /* on small screens the scene shrinks a lot, so the slips grow back a little to stay readable */
 .gm-fly--err { padding: 5px 9px 5px 8px; background: #FBE4DE; border: 2px solid #C8462F; border-left-width: 7px; border-radius: 4px; color: #7A2414; box-shadow: 3px 3px 0 #C8462F; }
@@ -1972,7 +1972,7 @@ html:not(.js) .dossier__stamp { display: none; }
 /* tablets and phones: the episode list becomes a bar across the top that sticks while you read;
    under the demo: the summary (three lines), the buttons right under it, then "Read more" for the rest */
 @media (max-width: 959px) {
-  .eps { grid-template-columns: 1fr; gap: var(--s-300); }
+  .eps { grid-template-columns: minmax(0, 1fr); gap: var(--s-300); } /* minmax(0, …): a 1fr column can't shrink below its content, which overflowed at 320px */
   .picker {
     top: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
     margin: 0 calc(-1 * var(--s-200)); padding: 10px var(--s-200); background: var(--panel-bg); border-bottom: 2px solid var(--ink-2);
