@@ -318,12 +318,12 @@ export const projectsWip = {
 export const episodes: Episode[] = [
   {
     id: 'merlin', title: 'Merlin',
-    meta: 'Solo project · desktop companion for Windows · 2026 · v0.1',
+    meta: 'Personal project · Solo · Desktop app for Windows · 2026',
     summary: 'The skull of a long-dead archmage, haunting your desktop. Merlin floats on your screen, vibes to your music, falls asleep when you leave, rages when your CPU maxes out, and talks back.',
     facts: [
       { label: 'Who it’s for', value: 'Developers who want company while they code: a companion with a personality that lives on the desktop, not another window to manage.' },
       { label: 'What I built', value: 'All of it, from the art to the release. His flame is generated in code and never stops moving, he has ten-plus moods, he senses music, idle time and CPU load through Windows, and his replies stream from a local Ollama model or the Claude API. Every sense can be switched off, and the API key lives in the Windows Credential Manager.' },
-      { label: 'Stack', value: 'Tauri 2 (Rust) · TypeScript · SVG and CSS animation · Web Audio · Ollama / Claude API · GitHub Actions releases' },
+      { label: 'Stack', value: 'Rust · Tauri 2 · Windows Credential Manager · Ollama and the Claude API · TypeScript · Vite · SVG and CSS animation · Web Audio · GitHub Actions (releases)' },
     ],
     links: [
       { href: 'https://github.com/malemanape/Merlin/releases/latest', label: 'Download for Windows' },
@@ -332,12 +332,12 @@ export const episodes: Episode[] = [
   },
   {
     id: 'thriftbite', title: 'ThriftBite',
-    meta: 'Team 7 school project, rebuilt as a full-stack web app · 2026',
+    meta: 'IT222 Integrative Technologies · Team 7, rebuilt solo · Web app · 2026',
     summary: 'Tonight’s surplus, saved before closing. End-of-day food from Baguio bakeries and carinderias at a portion of the usual price: reserve it now, pick it up tonight.',
     facts: [
-      { label: 'Who it helps', value: 'People after a cheap dinner, and the bakeries and carinderias that would rather sell their leftovers than throw them out.' },
-      { label: 'What I built', value: 'It started as Team 7’s Java socket project, where I wrote the whole backend. I rebuilt it into a real web app with live stock: when someone reserves, every open page updates.' },
-      { label: 'Stack', value: 'Java 21 · Spring Boot (REST + WebSockets) · Spring Security · PostgreSQL · React + TypeScript · Vite' },
+      { label: 'Who it’s for', value: 'People after a cheap dinner, and the bakeries and carinderias that would rather sell their leftovers than throw them out.' },
+      { label: 'What I built', value: 'The whole backend, twice. The first version was Team 7’s Java socket project for our prelim-to-midterm requirement. I then rebuilt it on my own into a real web app with live stock: when someone reserves, every open page updates.' },
+      { label: 'Stack', value: 'Java 21 · Spring Boot (REST and WebSockets) · Spring Security (JWT) · PostgreSQL (Neon) · Flyway · React · TypeScript · Vite · Vercel and Render' },
     ],
     links: [
       { href: 'https://thriftbite.vercel.app/', label: 'Try the live app' },
@@ -346,12 +346,12 @@ export const episodes: Episode[] = [
   },
   {
     id: 'kadugo', title: 'Ka-dugo',
-    meta: 'Team project for IT312 Web Technologies · 2026 · upgrade in progress',
+    meta: 'IT312 Web Technologies · Team Douyin-it Right · Installable web app · 2026',
     summary: 'A blood donation web app that installs like a phone app. Donors book a drive and carry a QR donor card; blood banks scan it and log the donation, even with no signal.',
     facts: [
-      { label: 'Who it helps', value: 'Donors booking a drive, the organizers running it, and the blood banks logging every donation: one app, a dashboard for each.' },
-      { label: 'What I built', value: 'Most of the backend: the PHP API behind all three dashboards and its login and session security. I also got the offline donation queue syncing once the connection comes back, and made the QR scan log a donor in one go.' },
-      { label: 'Stack', value: 'Vanilla JavaScript · HTML · CSS · PHP · MySQL · a service worker for offline use. A rebuild is planned this semester.' },
+      { label: 'Who it’s for', value: 'Donors booking a drive, the organizers running it, and the blood banks logging every donation: one app, a dashboard for each.' },
+      { label: 'What I built', value: 'Most of the backend. I wrote the PHP API behind all three dashboards and its login and session security, got the offline donation queue syncing once the connection comes back, and made the QR scan log a donor in one go.' },
+      { label: 'Stack', value: 'PHP (REST API) · PHP sessions · MySQL · Service worker (offline sync) · JavaScript · HTML · CSS' },
     ],
     links: [
       { href: 'https://github.com/malemanape/Ka-dugo', label: 'Read the code' },
@@ -359,12 +359,12 @@ export const episodes: Episode[] = [
   },
   {
     id: 'hapag', title: 'Hapag',
-    meta: 'Team project for IT 313, led on the backend · 2026',
+    meta: 'IT313 Software Engineering · Team PurplePowers · Web app · 2026',
     summary: 'A place at the table for everyone. Baguio shops sell their surplus cheaply, and what still doesn’t sell before it expires moves on its own to partners like LGUs and community kitchens, as a deeper discount or a donation.',
     facts: [
-      { label: 'Who it helps', value: 'Buyers after affordable food, shops that would rather not throw it out, and the partners who get it to the people they serve. Every order a partner marks distributed counts toward the food rescued in Baguio.' },
-      { label: 'What I built', value: 'I led the team and the backend: the architecture, API contract, database schema and migrations, sign-in and sessions for all four roles (buyer, seller, partner, admin), rate limiting, partner registration, the admin endpoints and audit log, notifications, the analytics and impact reports, and the scheduled job that moves near-expiry food to the partners’ Surplus Board.' },
-      { label: 'Stack', value: 'Python · FastAPI · SQLAlchemy (async) · PostgreSQL on Supabase · Supabase Auth · Celery + Redis · Resend · Astro + TypeScript' },
+      { label: 'Who it’s for', value: 'Buyers after affordable food, shops that would rather not throw it out, and the partners who get it to the people they serve. Every order a partner marks distributed counts toward the food rescued in Baguio.' },
+      { label: 'What I built', value: 'Team lead and head of the backend. I owned the architecture, API contract, database schema and migrations, sign-in and sessions for all four roles (buyer, seller, partner, admin), rate limiting, partner registration, the admin endpoints and audit log, notifications, the analytics and impact reports, and the scheduled job that moves near-expiry food to the partners’ Surplus Board.' },
+      { label: 'Stack', value: 'Python · FastAPI (REST and WebSockets) · Supabase Auth (JWT) · PostgreSQL (Supabase) · SQLAlchemy and Alembic · Celery and Redis · Resend · Astro · TypeScript · Vercel and Render' },
     ],
     links: [
       { href: 'https://se-hapag.vercel.app/', label: 'Try the live app' },
