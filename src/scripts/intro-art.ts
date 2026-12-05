@@ -52,8 +52,8 @@ const LEGS: [Pt, Pt, Pt, Pt][] = [
 const BOB = [-8, 2, -8, 2];
 // the far (left) arm pumps: [elbow, hand] from the shoulder
 const ARM: [Pt, Pt][] = [[[-30, 18], [-52, 0]], [[0, 34], [10, 52]], [[28, 20], [52, 4]], [[0, 34], [-16, 50]]];
-export const STRIDE_S = 0.4;
-export const EL_LEAN = 40;
+const STRIDE_S = 0.4;
+const EL_LEAN = 40;
 
 /** El's height in his own units, feet to the tip of his hair, for sizing him to the screen. */
 export const EL_HEIGHT = 210;
