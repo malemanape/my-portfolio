@@ -25,13 +25,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="cw__item" id={`cert-${c.slug}`}>
         <button
           class="cw__frame" type="button" style={`--tilt:${TILTS[i % TILTS.length]}deg`}
-          data-cw-frame data-full={pics[i].full.src} data-title={c.title} data-meta={`${c.issuer} · ${c.date}`} data-link={c.link} data-slug={c.slug}
+          data-cw-frame data-full={pics[i].full.src} data-title={c.title} data-meta={`${c.issuer} · ${c.date}`} data-link={c.link} data-slug={c.slug} data-fit={c.fit}
           aria-label={`Unfold the ${c.title} certificate`}
         >
           <span class="cw__tape cw__tape--l" aria-hidden="true"></span><span class="cw__tape cw__tape--r" aria-hidden="true"></span>
           <span class="cw__mat">
-            <img class="cw__img" src={pics[i].thumb.src} width={pics[i].thumb.attributes.width} height={pics[i].thumb.attributes.height}
-              alt={`${c.title} certificate of completion from ${c.issuer}`} loading="lazy" decoding="async" />
+            <img class:list={['cw__img', c.fit === 'contain' && 'cw__img--contain']} src={pics[i].thumb.src} width={pics[i].thumb.attributes.width} height={pics[i].thumb.attributes.height}
+              alt={`${c.title}, ${c.fit === 'contain' ? 'certification badge' : 'certificate of completion'} from ${c.issuer}`} loading="lazy" decoding="async" />
           </span>
         </button>
         <div class="cw__plate">
