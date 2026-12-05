@@ -21,4 +21,6 @@ pnpm-debug.log*
 
 # design-check output
 .taste-skill/
-node_modules
+
+# private notes on editing the site (kept out of the repo)
+EDITING.md
