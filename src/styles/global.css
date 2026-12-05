@@ -1262,6 +1262,7 @@ html[data-theme="dark"] .runner__screen::after { background: repeating-linear-gr
 .lost__q, .lost__bang { transform-box: fill-box; transform-origin: 50% 100%; }
 .lost__game { margin-top: var(--s-800); max-width: 640px; }
 .lost__game-h { margin: 0 0 var(--s-200); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+html:not([data-theme="dark"]) .lost__game-h { color: #006F8F; } /* 4.99:1 on the page; the accent itself is 4.41 at this size */
 @media (max-width: 959px) {
   .lost { padding-top: 112px; }
   .lost__grid { grid-template-columns: 1fr; }
