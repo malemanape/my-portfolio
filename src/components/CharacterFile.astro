@@ -24,6 +24,7 @@ import EpisodeArt from './EpisodeArt.astro';
 import KadugoDemo from './KadugoDemo.astro';
 import MerlinDemo from './MerlinDemo.astro';
 import ThriftbiteDemo from './ThriftbiteDemo.astro';
+import HapagDemo from './HapagDemo.astro';
 import LoreIcon from './LoreIcon.astro';
 import CertWall from './CertWall.astro';
 import ConstructionLot from './ConstructionLot.astro';
@@ -350,7 +351,7 @@ const peekLogos = ['Java', 'Python', 'TypeScript', 'React', 'Astro', 'Spring Boo
                 <div class="pop__panel">
                   {episodes.map((ep, j) => (
                     <div class:list={['pop__ep', { 'is-active': j === 0 }]} data-episode={ep.id} id={`episode-${ep.id}`} role="region" aria-label={ep.title}>
-                      {ep.id === 'merlin' ? <MerlinDemo /> : ep.id === 'thriftbite' ? <ThriftbiteDemo /> : <KadugoDemo />}
+                      {ep.id === 'merlin' ? <MerlinDemo /> : ep.id === 'thriftbite' ? <ThriftbiteDemo /> : ep.id === 'hapag' ? <HapagDemo /> : <KadugoDemo />}
                       <article class="pop__info">
                         <div class="pop__text">
                           <h3 class="display pop__title">{ep.title}</h3>
