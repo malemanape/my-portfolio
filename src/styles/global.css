@@ -2013,7 +2013,7 @@ html:not(.js) .dossier__stamp { display: none; }
 @media (max-width: 959px) {
   .eps { grid-template-columns: minmax(0, 1fr); gap: var(--s-300); } /* minmax(0, …): a 1fr column can't shrink below its content, which overflowed at 320px */
   .picker {
-    top: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    top: 0; z-index: 6; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px;
     margin: 0 calc(-1 * var(--s-200)); padding: 10px var(--s-200); background: var(--panel-bg); border-bottom: 2px solid var(--ink-2);
   }
   .picker__head, .picker__num { display: none; }
@@ -2021,7 +2021,7 @@ html:not(.js) .dossier__stamp { display: none; }
   .picker__thumb { aspect-ratio: auto; height: 58px; border-width: 3px; opacity: 1; }
   .picker__btn:hover .picker__thumb { transform: none; }
   .picker__btn[aria-pressed="true"] .picker__thumb { outline-width: 3px; outline-offset: 2px; }
-  .picker__name { font-size: 14px; line-height: 18px; }
+  .picker__name { font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
   .picker__btn[aria-pressed="true"] .picker__name { text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .pop__panel { padding: var(--s-200); transform: translate(-4px, -4px); }
   .pop__shadow { inset: 8px -8px -8px 8px; }
@@ -3009,6 +3009,7 @@ html.intro-on .intro.is-playing { background: transparent; } /* the cover is onl
   .demo--hp[data-step="1"] [data-screen="0"] .hp__hint { display: none; }
   .demo__screen.hp__screen { flex-direction: column; }
 }
+@media (max-width: 399px) { .picker__name { font-size: 12px; line-height: 16px; } }
 @media (prefers-reduced-motion: reduce) {
   .demo--hp .hp__chip--partner, .demo--hp .hp__toast { animation: none !important; }
 }
