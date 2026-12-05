@@ -2945,7 +2945,6 @@ html.intro-on .intro.is-playing { background: transparent; } /* the cover is onl
 .hp__who small { display: block; color: var(--hp-muted); font-size: 12px; }
 .hp__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--hp-brick); color: #f6efe3; font-weight: 700; }
 .hp__avatar--lime { background: var(--hp-s1); color: var(--hp-text); }
-/* page */
 .hp__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 26px 26px 22px; }
 .hp__h1 { font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
 .hp__sub { margin-top: 4px; color: var(--hp-soft); }
