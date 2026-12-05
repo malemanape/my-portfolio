@@ -1,4 +1,5 @@
 ---
+import DemoControls from './DemoControls.astro';
 /**
  * Merlin demo loop: the desktop companion on a dev's screen, played like a muted clip.
  * Summoned through a magic circle, vibing to music, then answering a question.
@@ -128,16 +129,6 @@ const steps = ['Rise', 'Vibe', 'Chat'];
     </div>
   </div>
 
-  <div class="demo__controls" hidden>
-    <button type="button" class="demo__play" aria-label="Pause demo" data-demo-play>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="demo__icon-pause" d="M4 3 H8 V17 H4 Z M12 3 H16 V17 H12 Z"></path><path class="demo__icon-play" d="M5 3 L17 10 L5 17 Z"></path></svg>
-    </button>
-    {steps.map((label, i) => (
-      <button type="button" class="demo__step" data-demo-step={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-        <span class="demo__step-label">{label}</span>
-        <span class="demo__track"><span class="demo__fill"></span></span>
-      </button>
-    ))}
-  </div>
+  <DemoControls steps={steps} />
   <figcaption class="demo__caption">Merlin as he runs on a desktop, redrawn from the app and played as a loop. Hover to pause.</figcaption>
 </figure>
