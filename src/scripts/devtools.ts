@@ -20,7 +20,6 @@ export function initDevtools(): void {
   const bold = 'font-weight:700'; // no fixed color: readable in light and dark DevTools themes
   const cyan = 'color:#00789A;font-weight:700';
   const plain = 'color:inherit;font-weight:400';
-  /* eslint-disable no-console */
   console.log(`%c${EL}`, 'color:#00789A;font-family:monospace;line-height:1.15');
   console.log("%cYou're reading the source. I like you already.", `${bold};font-size:15px`);
   console.log(
@@ -28,5 +27,4 @@ export function initDevtools(): void {
     plain, plain, cyan,
   );
   console.log('%cPsst: press %c?%c on the page for shortcuts. And try typing a certain Greek word.', plain, cyan, plain);
-  /* eslint-enable no-console */
 }
