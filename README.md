@@ -111,4 +111,4 @@ public/           fonts, portrait, project art, social card
 
 ## Credits
 
-Archivo, Fredoka and Figtree are self-hosted under the SIL Open Font License (licence texts in `public/fonts/`). Tool logos come from [Simple Icons](https://simpleicons.org). Everything else, from the drawings to the sounds, is original work by El. Steven D. Cruz.
+Archivo, Fredoka and Figtree are self-hosted under the SIL Open Font License (licence texts in `public/fonts/`). Tool logos come from [Simple Icons](https://simpleicons.org). Everything else, from the drawings to the sounds, is original work by me!
