@@ -3,6 +3,7 @@
  * comic impact. The cursor itself is pure CSS (--cursor in global.css).
  * Mouse only; nothing for touch, pens or reduced motion.
  */
+import { reducedMotion } from './util';
 const NS = 'http://www.w3.org/2000/svg';
 
 function makeBurst(x: number, y: number): void {
@@ -26,7 +27,7 @@ function makeBurst(x: number, y: number): void {
 }
 
 export function initCursor(): void {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (reducedMotion()) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   document.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;

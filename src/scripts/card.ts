@@ -9,12 +9,11 @@
  * Reduced motion: no tilt, and the flip is instant.
  */
 import { flip as flipSound } from './sfx';
-
-const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './util';
 const earn = (key: string): void => { document.dispatchEvent(new CustomEvent('trust:earn', { detail: key })); };
 
 function initTilt(card: HTMLElement): void {
-  if (reduceMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (reducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   let raf = 0;
   const tiles = Array.from(card.querySelectorAll<HTMLElement>('[data-fact]'));
   card.addEventListener('pointermove', (e) => {
@@ -75,7 +74,7 @@ function initFlip(card: HTMLElement): void {
       front.inert = flipped;
       back.inert = !flipped;
       // move focus to the side that's now showing (after the faces have swapped)
-      window.setTimeout(() => (flipped ? unflip : front).focus({ preventScroll: true }), reduceMotion() ? 0 : 280);
+      window.setTimeout(() => (flipped ? unflip : front).focus({ preventScroll: true }), reducedMotion() ? 0 : 280);
     };
     front.addEventListener('click', () => { set(true); earn('card'); });
     unflip.addEventListener('click', (e) => { e.stopPropagation(); set(false); });
@@ -96,7 +95,7 @@ function initJumps(card: HTMLElement): void {
       e.preventDefault();
       const summary = chapter.querySelector<HTMLElement>(':scope > summary');
       const wasOpen = chapter.open && !chapter.classList.contains('is-closing');
-      const behavior: ScrollBehavior = reduceMotion() ? 'auto' : 'smooth';
+      const behavior: ScrollBehavior = reducedMotion() ? 'auto' : 'smooth';
       // bring the chapter header into view first, then open it (site.ts glides it)
       summary?.scrollIntoView({ block: 'start', behavior });
       window.setTimeout(() => {
@@ -107,7 +106,7 @@ function initJumps(card: HTMLElement): void {
           const target = link.dataset.jumpTarget ? chapter.querySelector<HTMLElement>(link.dataset.jumpTarget) : null;
           (target ?? summary)?.scrollIntoView({ block: 'start', behavior });
         }, wasOpen ? 0 : 700);
-      }, reduceMotion() ? 0 : 520);
+      }, reducedMotion() ? 0 : 520);
     });
   });
 }
@@ -122,7 +121,7 @@ function initSecret(card: HTMLElement): void {
   const reveal = (animate: boolean): void => {
     if (!secret.hidden) return;
     secret.hidden = false;
-    if (!animate || reduceMotion()) return;
+    if (!animate || reducedMotion()) return;
     secret.classList.add('is-arriving');
     // the card drops in, then Dot hops onto its top edge (global.css: card-arrive, card-dot-hop)
     window.setTimeout(() => secret.classList.remove('is-arriving'), 1600);

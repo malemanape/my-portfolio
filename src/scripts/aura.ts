@@ -14,6 +14,7 @@
  */
 import { gust, whoosh, boom, strike, crunch } from './sfx';
 import { WEAPONS, WEAPON_NAMES, type Weapon } from '../data/weapons';
+import { reducedMotion } from './util';
 
 const COMMENTS: [string, string][] = [
   ['@visitor', 'Yes El, we see the fit (¬_¬)'],
@@ -48,7 +49,7 @@ export function initAura(): void {
   const count = farmer.querySelector<HTMLElement>('[data-aura-count]');
   const weaponsLine = farmer.querySelector<HTMLElement>('[data-aura-weapons]');
   const live = farmer.querySelector<HTMLElement>('[data-aura-live]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = reducedMotion();
   const narrow = window.matchMedia('(max-width: 959px)'); // where .farmer stops floating at the right
 
   const make = (n: number, slot: number): HTMLElement => {

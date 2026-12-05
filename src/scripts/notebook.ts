@@ -16,6 +16,7 @@ import {
   codeLeft, codeRight, planLeft, planRight, ocLeft, sysRight,
   FIX_CHARS, CODE_SOLVED, TODO, TODO_CHARS, ROW, RULE, type Page,
 } from './grimoire-pages';
+import { REDUCE_MOTION, clamp, lerp } from './util';
 
 const W = 760; // the scene's own width, before it's scaled to the column
 /** How far through the fix the plan's and the power system's stamps turn green. */
@@ -28,8 +29,6 @@ const BURST_MS = 1400;
 const FIX_MS = 2400;
 const SPILL_MS = 3200;
 
-const clamp = (x: number, a = 0, b = 1): number => Math.max(a, Math.min(b, x));
-const lerp = (a: number, b: number, p: number): number => a + (b - a) * p;
 const ease = (p: number): number => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const out = (p: number): number => 1 - Math.pow(1 - p, 3);
 const back = (p: number): number => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
@@ -56,7 +55,7 @@ export function initNotebook(): void {
   if (!root || !stage || !book || !L || !R || !leaf || !front || !backFace || !shade || !fx || !puddle || !mug || !quill) return;
   const mugSvg = mug.querySelector<SVGSVGElement>('svg');
   const coffee = Array.from(mug.querySelectorAll<SVGElement>('.gm-mug__coffee'));
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.matchMedia(REDUCE_MOTION);
 
   /* ---------- scale the 760×520 scene to the column ---------- */
   let scale = 1;

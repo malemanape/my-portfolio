@@ -7,6 +7,7 @@
  * Reduced motion: instant.
  */
 import { lamp } from './sfx';
+import { reducedMotion } from './util';
 
 type Theme = 'light' | 'dark';
 type VTDocument = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
@@ -29,10 +30,9 @@ export function initTheme(): void {
   const apply = (t: Theme): void => { document.documentElement.dataset.theme = t; render(); };
   render();
 
-  const reduce = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const switchTo = (t: Theme, from?: { x: number; y: number }): void => {
     const doc = document as VTDocument;
-    if (reduce()) { apply(t); return; }
+    if (reducedMotion()) { apply(t); return; }
     if (doc.startViewTransition && from) {
       const r = Math.hypot(Math.max(from.x, innerWidth - from.x), Math.max(from.y, innerHeight - from.y));
       doc.startViewTransition(() => apply(t)).ready.then(() => {

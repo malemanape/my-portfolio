@@ -7,11 +7,10 @@
  * - typing "arete" anywhere scrolls to the Tagline and powers El up (aura.ts)
  * Ignored while a modifier key is held or while typing in a field.
  */
+import { reducedMotion } from './util';
 const SECTIONS = ['top', 'card', 'file', 'projects', 'about', 'github', 'contact'];
 const WORD = 'arete';
-
-const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const behavior = (): ScrollBehavior => (reduceMotion() ? 'auto' : 'smooth');
+const behavior = (): ScrollBehavior => (reducedMotion() ? 'auto' : 'smooth');
 
 function goTo(id: string): void {
   if (id === 'projects') {
@@ -59,7 +58,7 @@ export function initKeys(): void {
         window.setTimeout(() => {
           document.dispatchEvent(new CustomEvent('aura:power'));
           document.dispatchEvent(new CustomEvent('trust:earn', { detail: 'arete' }));
-        }, reduceMotion() ? 50 : 700);
+        }, reducedMotion() ? 50 : 700);
         return;
       }
     }

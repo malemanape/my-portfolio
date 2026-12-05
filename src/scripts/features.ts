@@ -6,8 +6,7 @@
  *  - copy-the-email button
  * Each one is progressive: the page reads fine without JavaScript.
  */
-
-const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './util';
 
 /* ---------------- exploration meter ---------------- */
 
@@ -85,7 +84,7 @@ function initTrust(): void {
         : `You’ve explored ${n}% of the site. ${rankFor(n)}.`;
     }
     if (n >= 100) document.dispatchEvent(new CustomEvent('explore:complete'));
-    if (bump && !reduceMotion()) {
+    if (bump && !reducedMotion()) {
       meter.classList.remove('is-bump');
       void meter.offsetWidth; // restart the animation
       meter.classList.add('is-bump');
@@ -159,7 +158,7 @@ function initDemo(demo: HTMLElement): void {
   demo.classList.add('is-live');
 
   let step = 0;
-  let userPaused = reduceMotion(); // reduced motion: never auto-advance
+  let userPaused = reducedMotion(); // reduced motion: never auto-advance
   let hovered = false;
   let onScreen = false;
   let timer = 0;

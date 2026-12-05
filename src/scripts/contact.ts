@@ -9,14 +9,13 @@
  * Reduced motion: no rotation, no plane, no arm swing; the rest just fades.
  */
 import { stamp as stampSound } from './sfx';
-
-const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './util';
 const earn = (key: string): void => { document.dispatchEvent(new CustomEvent('trust:earn', { detail: key })); };
 
 function initRotator(): void {
   const h = document.querySelector<HTMLElement>('[data-rotate]');
   const word = h?.querySelector<HTMLElement>('[data-word]');
-  if (!h || !word || reduceMotion()) return;
+  if (!h || !word || reducedMotion()) return;
   const words = ['something.', 'a web app.', 'a world.', 'an AI tool.'];
   let i = 0;
   let onScreen = false;
@@ -83,7 +82,7 @@ function initCopyFlair(): void {
     void link.offsetWidth;
     link.classList.add('is-copied');
     window.setTimeout(() => link.classList.remove('is-copied'), 1900);
-    if (!icon || reduceMotion()) return;
+    if (!icon || reducedMotion()) return;
     // a paper plane takes off from the icon and flies away up and to the right
     const r = icon.getBoundingClientRect();
     const plane = document.createElement('span');
@@ -117,7 +116,7 @@ function initStamp(): void {
 
   const land = (): void => {
     stamp.hidden = false;
-    if (seen || reduceMotion()) return; // already landed this visit: just show it
+    if (seen || reducedMotion()) return; // already landed this visit: just show it
     seen = true;
     try { sessionStorage.setItem(KEY, '1'); } catch { /* ignore */ }
     stamp.classList.add('is-landing');
