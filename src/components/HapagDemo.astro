@@ -1,0 +1,133 @@
+---
+import DemoControls from './DemoControls.astro';
+/**
+ * Hapag demo loop: one bag of pandesal that doesn't sell, followed through the app, redrawn in
+ * Hapag's own look (its dark glass, brick and lime, Hanken Grotesk, the table-and-bowl mark).
+ * Shops, food and the partner are sample data; the flow and the wording are the app's:
+ * the escalation job moves near-expiry stock to the partner Surplus Board and tells the seller
+ * "Moved to the Surplus Board", and partners mark what they hand out as distributed.
+ * Steps: the seller's shelf → the job moves the pandesal to partners → a partner claims it and
+ * marks it distributed. Photos: CC0, from Wikimedia Commons (Hapag's public/photos/CREDITS.md).
+ * Logic: src/scripts/features.ts (initDemo). Without JavaScript the first screen shows.
+ */
+const steps = ['On sale', 'To partners', 'Rescued'];
+const shelf = [
+  { name: 'Pandesal, bag of 10', photo: 'pandesal-plain', now: '₱30', was: '₱50', off: 40, left: 12, expires: 'in 2 h', star: true },
+  { name: 'Ensaymada, box of 4', photo: 'ensaymada', now: '₱90', was: '₱140', off: 36, left: 5, expires: 'in 9 h' },
+  { name: 'Butter croissant', photo: 'croissant', now: '₱45', was: '₱70', off: 36, left: 8, expires: 'tomorrow' },
+  { name: 'Monay, pack of 6', photo: 'monay', now: '₱35', was: '₱55', off: 36, left: 4, expires: 'tomorrow' },
+];
+/* the app's own nav and icons (src/data/nav.ts, src/components/Icon.astro) */
+const icon: Record<string, string> = {
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  chart: 'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',
+  plus: 'M12 5v14M5 12h14',
+  shelf: 'M4 5h16M4 12h16M4 19h16M7 5v4M12 5v4M10 12v4M15 12v4',
+  sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+  handover: 'M3 13h4l3 3h5a2 2 0 0 0 0-4h-3M7 13l4-4h4l6 6M3 19h18',
+  store: 'M4 10v10h16V10M3 10l2-6h14l2 6H3zM9 20v-5h6v5',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z',
+  bag: 'M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6M9 16h3',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 0 0 4 0',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5',
+};
+const seller = [['Overview', 'grid'], ['Analytics', 'chart'], ['Add Listing', 'plus'], ['My Listed Items', 'shelf'], ['Manage Listings', 'sliders'], ['Reserved / Handover', 'handover'], ['Shop Profile', 'store'], ['Reviews', 'star']];
+const partner = [['Surplus Board', 'bag'], ['My Orders', 'receipt'], ['Notifications', 'bell'], ['Organization Profile', 'store'], ['Help & FAQ', 'help']];
+const mark = (
+  `<svg class="hp__mark" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#c13d1f"></rect>` +
+  `<g transform="translate(128 130) scale(0.74) translate(-128 -128)"><path fill="#f6efe3" d="M74 32a18 18 0 0 1 18 18v54h90a18 18 0 0 1 18 18v84a18 18 0 0 1-36 0v-66H92v66a18 18 0 0 1-36 0V50a18 18 0 0 1 18-18z"></path>` +
+  `<path fill="#e4ee4c" d="M117 55h82a41 41 0 0 1-82 0z"></path></g></svg>`
+);
+---
+<figure class="demo demo--hp" data-demo data-step="0">
+  <div class="demo__frame">
+    <div class="screen screen--hp" data-ui>
+      <div class="screen__bar">
+        <span class="screen__dot"></span><span class="screen__dot"></span><span class="screen__dot"></span>
+        <span class="screen__url">se-hapag.vercel.app</span>
+        <span class="demo__status" aria-hidden="true"><span class="demo__rec"></span><span class="demo__status-text">Demo loop</span></span>
+      </div>
+      <div class="screen__body hp" aria-live="off">
+
+        <!-- the seller's side: steps 1 and 2 -->
+        <div class="demo__screen hp__screen" data-screen="0" aria-label="Steps 1 and 2 of 3: a bakery's Manage Listings; a bag of pandesal close to expiry is moved to the partner Surplus Board">
+          <nav class="hp__side" aria-hidden="true">
+            <span class="hp__lockup"><Fragment set:html={mark} />hapag</span>
+            {seller.map(([n, i]) => <span class:list={['hp__nav', { 'is-on': n === 'Manage Listings' }]}><span class="hp__ico"><svg viewBox="0 0 24 24"><path d={icon[i]}></path></svg></span>{n}</span>)}
+            <span class="hp__who"><span class="hp__avatar">M</span><span><b>Mabini Bakery</b><small>Seller</small></span></span>
+          </nav>
+          <div class="hp__main">
+            <div class="hp__head">
+              <p class="hp__h1">Manage Listings</p>
+              <p class="hp__sub">Edit listings and offer surplus to partners.</p>
+            </div>
+            <div class="hp__table">
+              <div class="hp__tr hp__th"><span>Food</span><span>Price</span><span class="hp__num">Left</span><span>Expires</span><span>Where</span></div>
+              {shelf.map((l) => (
+                <div class:list={['hp__tr', { 'hp__tr--star': l.star }]}>
+                  <span class="hp__food"><img src={`/projects/hapag-${l.photo}.webp`} alt="" width="40" height="40" loading="lazy" decoding="async">{l.name}</span>
+                  <span class="hp__price"><b>{l.now}</b> <s>{l.was}</s> <span class="hp__off">−{l.off}%</span></span>
+                  <span class="hp__num">{l.left}</span>
+                  <span class:list={['hp__exp', { 'hp__exp--soon': l.star }]}>{l.expires}</span>
+                  <span class="hp__where">
+                    <span class="hp__chip hp__chip--market">Marketplace</span>
+                    {l.star && <span class="hp__chip hp__chip--partner">Partner offer</span>}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p class="hp__hint">Food still unsold close to expiry moves to partners on its own. You can lower the price or make it a donation.</p>
+          </div>
+          <div class="hp__toast">
+            <span class="hp__bell"><svg viewBox="0 0 24 24"><path d="M6 16 V11 A6 6 0 0 1 18 11 V16 L19.5 18 H4.5 Z M10 20.5 A2.2 2.2 0 0 0 14 20.5"></path></svg></span>
+            <span>
+              <b>Moved to the Surplus Board</b>
+              Pandesal, bag of 10 is close to expiry, so it's now offered to partners. You can lower the price or make it a donation.
+            </span>
+          </div>
+        </div>
+
+        <!-- the partner's side: step 3 -->
+        <div class="demo__screen hp__screen" data-screen="2" aria-label="Step 3 of 3: a community kitchen's orders; the pandesal it claimed is marked distributed">
+          <nav class="hp__side" aria-hidden="true">
+            <span class="hp__lockup"><Fragment set:html={mark} />hapag</span>
+            {partner.map(([n, i]) => <span class:list={['hp__nav', { 'is-on': n === 'My Orders' }]}><span class="hp__ico"><svg viewBox="0 0 24 24"><path d={icon[i]}></path></svg></span>{n}</span>)}
+            <span class="hp__who"><span class="hp__avatar hp__avatar--lime">B</span><span><b>Bayanihan Kitchen</b><small>Partner</small></span></span>
+          </nav>
+          <div class="hp__main">
+            <div class="hp__head">
+              <p class="hp__h1">My Orders</p>
+              <p class="hp__sub">What you've claimed from nearby shops.</p>
+            </div>
+            <div class="hp__table">
+              <div class="hp__tr hp__tr--o hp__th"><span>Food</span><span>Shop</span><span class="hp__num">Qty</span><span>Paid</span><span>Status</span></div>
+              <div class="hp__tr hp__tr--o hp__tr--star">
+                <span class="hp__food"><img src="/projects/hapag-pandesal-plain.webp" alt="" width="40" height="40" loading="lazy" decoding="async">Pandesal, bag of 10</span>
+                <span>Mabini Bakery</span>
+                <span class="hp__num">12</span>
+                <span>₱216</span>
+                <span class="hp__where hp__swap">
+                  <span class="hp__chip hp__chip--claimed">Picked up</span>
+                  <span class="hp__chip hp__chip--done">Distributed</span>
+                </span>
+              </div>
+              <div class="hp__tr hp__tr--o">
+                <span class="hp__food"><img src="/projects/hapag-cake-slice.webp" alt="" width="40" height="40" loading="lazy" decoding="async">Carrot cake, 6 slices</span>
+                <span>Café Amapola</span>
+                <span class="hp__num">6</span>
+                <span>₱60</span>
+                <span class="hp__where"><span class="hp__chip hp__chip--done">Distributed</span></span>
+              </div>
+            </div>
+            <div class="hp__mark-row"><span class="hp__btn">Mark distributed</span></div>
+            <p class="hp__hint">Mark an order distributed once the food has reached the people you serve. It counts toward the food rescued in Baguio.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <DemoControls steps={steps} />
+  <figcaption class="demo__caption">Redrawn from the app, with sample shops and food. Hover to pause.</figcaption>
+</figure>

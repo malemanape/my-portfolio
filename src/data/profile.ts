@@ -302,7 +302,7 @@ export const sealedFiles: { kind: LoreKind }[] = [{ kind: 'oc' }, { kind: 'facti
 
 /* ---------- Character file → Projects: the episodes. The picked one pops out. ---------- */
 export type Episode = {
-  id: 'merlin' | 'thriftbite' | 'kadugo';
+  id: 'merlin' | 'thriftbite' | 'kadugo' | 'hapag';
   title: string;
   meta: string;
   summary: string;
@@ -355,6 +355,20 @@ export const episodes: Episode[] = [
     ],
     links: [
       { href: 'https://github.com/malemanape/Ka-dugo', label: 'Read the code' },
+    ],
+  },
+  {
+    id: 'hapag', title: 'Hapag',
+    meta: 'Team project for IT 313, led on the backend · 2026',
+    summary: 'A place at the table for everyone. Baguio shops sell their surplus cheaply, and what still doesn’t sell before it expires moves on its own to partners like LGUs and community kitchens, as a deeper discount or a donation.',
+    facts: [
+      { label: 'Who it helps', value: 'Buyers after affordable food, shops that would rather not throw it out, and the partners who get it to the people they serve. Every order a partner marks distributed counts toward the food rescued in Baguio.' },
+      { label: 'What I built', value: 'I led the team and the backend: the architecture, API contract, database schema and migrations, sign-in and sessions for all four roles (buyer, seller, partner, admin), rate limiting, partner registration, the admin endpoints and audit log, notifications, the analytics and impact reports, and the scheduled job that moves near-expiry food to the partners’ Surplus Board.' },
+      { label: 'Stack', value: 'Python · FastAPI · SQLAlchemy (async) · PostgreSQL on Supabase · Supabase Auth · Celery + Redis · Resend · Astro + TypeScript' },
+    ],
+    links: [
+      { href: 'https://se-hapag.vercel.app/', label: 'Try the live app' },
+      { href: 'https://github.com/malemanape/Hapag', label: 'Read the code' },
     ],
   },
 ];
