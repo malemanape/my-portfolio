@@ -46,7 +46,7 @@ const inStreak = (iso: string): boolean => !cal.sample && !!cal.streak && iso >=
         : <button class="th__trace" type="button" aria-pressed="false" data-trace><span class="th__num">{cal.longestStreak} days</span><span class="th__cap">longest streak <span class="th__trace-hint">· {fmt(cal.streak[0])} to {fmt(cal.streak[1])}</span></span></button>}
       <div><p class="th__num">{cal.sample ? '–' : fmt(cal.busiest)}</p><p class="th__cap">busiest day, in cyan</p></div>
     </div>
-    <div class="th__scroll">
+    <div class="th__scroll" tabindex="0" role="region" aria-label="Contribution calendar, scrolls sideways">
       <div class="th__cal" style={`--weeks:${weeks}`}>
         <div class="th__days" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
         <div class="th__months" aria-hidden="true">
