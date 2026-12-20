@@ -84,5 +84,31 @@ const { id, title, uid } = Astro.props;
       </svg>
     </>
   )}
+  {id === 'ariadne' && (
+    <>
+      <div class="poster__ground" style="background:#1a1c2c"></div>
+      <svg class="poster__svg" viewBox="0 0 380 300" aria-hidden="true">
+        <defs><pattern id={`ar-dots-${uid}`} width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#3b5dc9" opacity=".4"></circle></pattern></defs>
+        <rect x="0" y="0" width="380" height="300" fill={`url(#ar-dots-${uid})`}></rect>
+        <!-- the thread runs on from the A's leg through two numbered steps, as an answer does in the app -->
+        <path d="M268 195 C304 206 330 186 318 162 C306 138 328 116 344 100" fill="none" stroke="#ef7d57" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"></path>
+        <g font-family="Archivo, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+          <circle cx="318" cy="162" r="15" fill="#ef7d57" stroke="#1a1c2c" stroke-width="3"></circle><text x="318" y="168" fill="#1a1c2c">1</text>
+          <circle cx="344" cy="100" r="15" fill="#ef7d57" stroke="#1a1c2c" stroke-width="3"></circle><text x="344" y="106" fill="#1a1c2c">2</text>
+        </g>
+        <!-- Ariadne's mark, big: one thread draws the A, unwinding from a yarn ball, a gold knot on top -->
+        <g transform="translate(186 128) rotate(-6) scale(3.4) translate(-29 -33)">
+          <g transform="translate(1.6 2.2)">
+            <circle cx="15" cy="49" r="10" fill="#0f1020"></circle>
+            <path d="M22 44 L32 9 L51 55 M25 38 Q34 30 44 39" stroke="#0f1020" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          </g>
+          <circle cx="15" cy="49" r="10" fill="#ef7d57"></circle>
+          <path d="M8 45 Q15 40 22 46 M7 51 Q15 46 24 52 M10 56 Q16 52 22 57" stroke="#b13e53" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+          <path d="M22 44 L32 9 L51 55 M25 38 Q34 30 44 39" stroke="#ef7d57" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="32" cy="9" r="3.2" fill="#ffcd75"></circle>
+        </g>
+      </svg>
+    </>
+  )}
   <p class="poster__title">{title}</p>
 </div>

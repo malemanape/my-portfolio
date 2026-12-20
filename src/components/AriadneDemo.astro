@@ -1,0 +1,39 @@
+---
+import DemoControls from './DemoControls.astro';
+/**
+ * Ariadne demo loop: the real app, played like a muted clip. Each step is a screenshot of the
+ * actual app on pallets/itsdangerous (the same screens as Ariadne's README, not a redraw):
+ * paste a repo, ask how signing works and get the thread, walk that thread in the 3D city,
+ * then see what may break if encoding.py changes.
+ * Logic: src/scripts/features.ts (initDemo), shared with the other episodes.
+ * Without JavaScript the first screen shows and the controls stay hidden.
+ */
+const steps = ['Paste', 'Ask', '3D city', 'Impact']; // short, so four fit on a phone; each screen's label says more
+const shots = [
+  { src: '/projects/ariadne-start.webp', alt: 'Ariadne’s start screen over a pixel-art island at sunset: “Understand any codebase”, a GitHub link field, a Build the city button and three example repos.', label: 'Step 1 of 4: paste a public GitHub repo, or pick an example' },
+  { src: '/projects/ariadne-thread.webp', alt: 'Ariadne’s 2D graph of pallets/itsdangerous answering “How does signing a value work?”: five numbered steps from Signer.sign() in signer.py to TimestampSigner.get_timestamp() in timed.py, drawn as an orange thread across the files.', label: 'Step 2 of 4: a question answered as a numbered thread through the code' },
+  { src: '/projects/ariadne-city.webp', alt: 'The same answer in Ariadne’s 3D view: the repo as a pixel-art island city, with the thread’s steps pinned to the keeps for signer.py and timed.py.', label: 'Step 3 of 4: the same thread, walked in the 3D city' },
+  { src: '/projects/ariadne-impact.webp', alt: 'Ariadne’s blast radius for encoding.py: five files that may be affected, each with a one-line reason, ringed in amber in the city.', label: 'Step 4 of 4: what may break if encoding.py changes, with a reason for each file' },
+];
+---
+<figure class="demo demo--ar" data-demo data-step="0">
+  <div class="demo__frame">
+    <div class="screen screen--ar" data-ui>
+      <div class="screen__bar">
+        <span class="screen__dot"></span><span class="screen__dot"></span><span class="screen__dot"></span>
+        <span class="screen__url">ariadne-dun.vercel.app</span>
+        <span class="demo__status" aria-hidden="true"><span class="demo__rec"></span><span class="demo__status-text">Demo loop</span></span>
+      </div>
+      <div class="screen__body ar" aria-live="off">
+        {shots.map((s, i) => (
+          <div class="demo__screen ar__shot" data-screen={i} aria-label={s.label}>
+            <img src={s.src} alt={s.alt} width="1024" height="768" loading="lazy" decoding="async">
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <DemoControls steps={steps} />
+  <figcaption class="demo__caption">Screens from the real app, on pallets/itsdangerous. Hover to pause.</figcaption>
+</figure>

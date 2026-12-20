@@ -66,7 +66,7 @@ export const facts: Fact[] = [
   },
   {
     label: 'Next arc', value: 'AI engineering', note: 'Just starting out, learning it properly', highlight: true,
-    back: 'Studying the core concepts first. Merlin, my AI desktop companion, is out; a RAG app is next.',
+    back: 'Studying the core concepts first. Two builds are out: Merlin, my AI desktop companion, and Ariadne, my first RAG app.',
     jump: { label: 'See self-training', chapter: 'training', target: '#train-self' },
   },
   {
@@ -101,7 +101,7 @@ export const stack: StackArea[] = [
     skills: [
       { name: 'Java', level: 8, note: 'First language I learned, still my strongest' },
       { name: 'SQL', level: 8, note: 'Schemas, joins and queries that stay fast' },
-      { name: 'Python', level: 7, note: 'Scripts and APIs now, AI work next' },
+      { name: 'Python', level: 7, note: 'APIs and AI work: Ariadne runs on it' },
       { name: 'JavaScript', level: 7, note: 'The web’s first language, front to back' },
       { name: 'TypeScript', level: 7, note: 'JavaScript with types, on every web project' },
       { name: 'Kotlin', level: 4, note: 'Java’s cleaner sibling' },
@@ -148,8 +148,7 @@ export const stack: StackArea[] = [
     id: 'ai', title: 'Next arc', line: 'Where I’m heading',
     groups: [
       { label: 'Studying', items: ['AI engineering concepts'] },
-      { label: 'Built', items: ['Merlin, an AI desktop companion'] },
-      { label: 'Next build', items: ['A RAG app'] },
+      { label: 'Built', items: ['Merlin, an AI desktop companion', 'Ariadne, a RAG app that maps codebases'] },
       { label: 'Daily', items: ['Claude Code & Cowork', 'ChatGPT', 'Gemini', 'Ollama', 'Prompt engineering', 'Online courses', 'AI and tech news'] },
     ],
   },
@@ -247,7 +246,7 @@ export const missions: Mission[] = [
 
 /* Self-training: what El is teaching himself outside class. */
 export const selfTraining: { title: string; note: string }[] = [
-  { title: 'AI engineering', note: 'Studying the core concepts first. Merlin came first; a RAG app is my next build.' },
+  { title: 'AI engineering', note: 'Studying the core concepts first. Merlin came first, then Ariadne, my first RAG app.' },
   { title: 'DevOps and cloud', note: 'Containers, deploys and the cloud, with Docker and AWS, alongside the AWS Learning Club.' },
   { title: 'Hobbies into apps', note: 'I take the things I love doing and build apps around them that solve real-life problems.' },
 ];
@@ -302,7 +301,7 @@ export const sealedFiles: { kind: LoreKind }[] = [{ kind: 'oc' }, { kind: 'facti
 
 /* ---------- Character file → Projects: the episodes. The picked one pops out. ---------- */
 export type Episode = {
-  id: 'merlin' | 'thriftbite' | 'kadugo' | 'hapag';
+  id: 'merlin' | 'thriftbite' | 'kadugo' | 'hapag' | 'ariadne';
   title: string;
   meta: string;
   summary: string;
@@ -369,6 +368,20 @@ export const episodes: Episode[] = [
     links: [
       { href: 'https://se-hapag.vercel.app/', label: 'Try the live app' },
       { href: 'https://github.com/malemanape/Hapag', label: 'Read the code' },
+    ],
+  },
+  {
+    id: 'ariadne', title: 'Ariadne',
+    meta: 'Personal project · Solo · Web app · 2026',
+    summary: 'Follow the thread through any codebase. Paste a GitHub repo and Ariadne maps it, as a graph or a pixel-art city. Ask how something works and the answer lights up the thread: a numbered path through the files and functions involved.',
+    facts: [
+      { label: 'Who it’s for', value: 'Developers dropped into code they didn’t write, like a new team’s repo, an open-source project or a handed-down capstone, who need to see how it fits together before they change it.' },
+      { label: 'What I built', value: 'All of it, as my first RAG app. The map comes from parsing, never from the AI: tree-sitter reads every file, so every link on it is real. Questions run through embeddings in pgvector, retrieval that also follows the code’s own links, and an answer that can only cite code it was given, streamed as it’s written. Around that: a blast radius for what a change may break, a guided tour, git hotspots and the 3D city in Three.js.' },
+      { label: 'Stack', value: 'Python · FastAPI (REST and SSE) · tree-sitter · PostgreSQL and pgvector (Supabase) · Gemini, Groq or Ollama · React · TypeScript · Vite · Tailwind · React Flow · Three.js · Vercel and Render' },
+    ],
+    links: [
+      { href: 'https://ariadne-dun.vercel.app/', label: 'Try the live app' },
+      { href: 'https://github.com/malemanape/ariadne', label: 'Read the code' },
     ],
   },
 ];

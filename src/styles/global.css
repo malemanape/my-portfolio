@@ -405,7 +405,7 @@ html.js .hero__card:not(.is-flipped) .hero__card-face--back, html.js .hero__card
 .screen__bar { height: 40px; background: var(--panel-bg); color: var(--on-panel); display: flex; align-items: center; gap: var(--s-75); padding: 0 var(--s-200); font-size: 13px; }
 .screen__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--on-panel); }
 .screen__dot + .screen__dot { opacity: 0.5; }
-.screen__url { margin-left: var(--s-200); }
+.screen__url { margin-left: var(--s-200); min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line, even at 320px */
 .screen__body { display: flex; min-height: 560px; }
 
 @media (max-width: 959px) {
@@ -2047,13 +2047,14 @@ html:not(.js) .dossier__stamp { display: none; }
 .demo--merlin { --glow: 46 196 214; }
 .demo--tb { --glow: 18 122 138; }
 .demo--kadugo { --glow: 196 36 51; }
+.demo--ar { --glow: 239 125 87; }
 .demo .screen__body { min-height: 540px; }
 .demo__status { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s-75); }
 .demo__rec { width: 8px; height: 8px; background: var(--accent); }
 .demo.is-playing .demo__rec { animation: rec 1.2s steps(2, end) infinite; }
 @keyframes rec { 50% { opacity: 0.2; } }
 .demo__screen { display: none; flex: 1; min-width: 0; padding: 28px; flex-direction: column; gap: 14px; }
-.demo[data-step="0"] [data-screen="0"], .demo[data-step="1"] [data-screen="1"], .demo[data-step="2"] [data-screen="2"] {
+.demo[data-step="0"] [data-screen="0"], .demo[data-step="1"] [data-screen="1"], .demo[data-step="2"] [data-screen="2"], .demo[data-step="3"] [data-screen="3"] {
   display: flex; animation: screen-in 360ms var(--ease);
 }
 @keyframes screen-in { from { opacity: 0; transform: translateX(14px); } }
@@ -2066,6 +2067,16 @@ html:not(.js) .dossier__stamp { display: none; }
 .demo .screen__body.kd { display: block; min-height: 0; background: #e4ddd6; aspect-ratio: 1280 / 880; }
 .demo .kd__shot { padding: 0; }
 .kd__shot img { display: block; width: 100%; height: auto; }
+
+/* Ariadne's screen: screenshots of the real app, framed in its own night navy and thread orange */
+.screen--ar { border-color: #1a1c2c; }
+.screen--ar .screen__bar { background: #1a1c2c; color: #f4f4f4; }
+.screen--ar .screen__dot { background: #94b0c2; }
+.screen--ar .demo__rec { background: #ef7d57; }
+.demo .screen__body.ar { display: block; min-height: 0; background: #1a1c2c; aspect-ratio: 1024 / 768; }
+.demo .ar__shot { padding: 0; }
+.ar__shot img { display: block; width: 100%; height: auto; }
+.poster--ariadne .poster__title { color: #f4f4f4; }
 
 /* ThriftBite's screen: the redesigned app, in its own fonts and colours (light by default; its moon button
  * switches to the app's dark theme). The values are ThriftBite's own: frontend/src/index.css in that repo. */
@@ -3008,7 +3019,7 @@ html.intro-on .intro.is-playing { background: transparent; } /* the cover is onl
   .demo--hp[data-step="1"] [data-screen="0"] .hp__hint { display: none; }
   .demo__screen.hp__screen { flex-direction: column; }
 }
-@media (max-width: 399px) { .picker__name { font-size: 12px; line-height: 16px; } }
+@media (max-width: 399px) { .picker__name { font-size: 12px; line-height: 16px; font-stretch: 72%; overflow-wrap: normal; } } /* condensed, so five names fit whole instead of breaking mid-word */
 @media (prefers-reduced-motion: reduce) {
   .demo--hp .hp__chip--partner, .demo--hp .hp__toast { animation: none !important; }
 }
