@@ -40,10 +40,12 @@ Every drawing is hand-made SVG, and every animation is CSS or a few lines of Typ
 
 **The Character file.** One chapter open at a time: Stack (skill bars and logos), Training (the degree as a quest board), Writing (a lore archive with sealed files), Certified (a taped-up trophy wall where each certificate unfolds to full size) and Projects, the peak.
 
-**Projects as episodes.** Each project plays as a muted demo loop redrawn from the real app, with play, pause and step controls:
+**Projects as episodes.** Each project plays as a muted demo loop, redrawn from the real app or made of its real screens, with play, pause and step controls:
 [Merlin](https://github.com/malemanape/Merlin), an AI desktop companion;
 [ThriftBite](https://thriftbite.vercel.app/), a surplus-food marketplace;
-[Ka-dugo](https://github.com/malemanape/Ka-dugo), a blood-donation PWA.
+[Ka-dugo](https://github.com/malemanape/Ka-dugo), a blood-donation PWA;
+[Hapag](https://se-hapag.vercel.app/), surplus food from Baguio shops to buyers and partners;
+[Ariadne](https://ariadne-dun.vercel.app/), a RAG app that maps a codebase and answers with a thread through it.
 
 <p align="center"><img src=".github/readme/projects.png" alt="The Projects chapter: an episode list on the left, and the Merlin demo playing in a dark code editor with Merlin, a flaming skull, summoned from a magic circle." width="860"></p>
 
