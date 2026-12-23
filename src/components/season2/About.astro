@@ -1,0 +1,16 @@
+---
+import { facts } from '../../season2/more';
+import { events, lore } from '../../season2/season1';
+---
+<section class="act" id="story">
+  <div class="hold"><h2 class="sr">About me</h2>
+    <div class="beat first"><div class="dusk"></div><p class="big say">I was a writer before I was a developer.</p><p class="say">I built worlds first: universes, power systems, characters with flaws they can’t outrun. That’s why I think in systems, rules and edge cases.</p></div>
+    <div class="beat left"><div class="dusk"></div><div><ol class="path"><li class="say"><b>Then</b><span>I found code, and started building things that run instead of things you read.</span></li><li class="say"><b>Now</b><span>Third-year IT student at Saint Louis University, and a full-stack developer who leans back end: APIs, data models, the logic that has to hold up once real people use it.</span></li><li class="say"><b>Next</b><span>AI engineering, learned properly from the ground up. I’m looking for an internship to do it in.</span></li></ol></div></div>
+    <div class="beat right"><div class="dusk"></div><div><h3 class="big sm say">Training</h3><ul class="log">{events.map((v) => <li class="say"><b>{v.title}</b> <i>{v.role}, {v.when === 'Now' ? 'now' : v.when}</i><span>{v.note}</span></li>)}</ul><p class="gos say"><button class="go" data-more="school" aria-haspopup="dialog">See my courses</button></p></div></div>
+    <div class="beat left"><div class="dusk"></div><div><h3 class="big sm say">My worlds</h3><ul class="log">{lore.map((l) => <li class="say"><b>{l.name}</b> <span>{l.hook}</span></li>)}</ul><p class="quote say">“{lore[2].quote}”</p><p class="gos say"><button class="go" data-more="lore" aria-haspopup="dialog">Read the files</button><a class="go soft" target="_blank" rel="noopener" href="https://www.fiverr.com/ryuniii">I write for clients on Fiverr</a></p></div></div>
+    <p class="hint">Some of the lit windows open. <span id="count">0 of 7</span> found.<span id="wish" hidden> The whole city is awake. Arete: excellence, or the full realization of one’s potential. It’s the idea I build around, in code and in stories.</span></p>
+  </div>
+  <div id="wins">{facts.map((f, i) => <button class="win" data-i={i} aria-expanded="false" aria-label={`Open a window: ${f.label}`}></button>)}<div id="fact" role="status" hidden>{facts.map((f, i) => (
+    <div hidden><i>{f.label}</i> <b>{f.value}</b><p>{f.note}{i === 6 && <>{' It’s '}<time></time>.</>}</p>{f.link && <a class="go" target="_blank" rel="noopener" href={f.link[1]}>{f.link[0]}</a>}</div>
+  ))}</div></div>
+</section>

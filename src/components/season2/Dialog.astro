@@ -1,0 +1,17 @@
+---
+import Rows from './Rows.astro';
+import { projects, languages } from '../../season2/data';
+import { weapons } from '../../season2/more';
+import { long, lore, notes, self, terms } from '../../season2/season1';
+
+const courses = (status: string) => terms.filter((t) => t.status === status).flatMap((t) => t.quests).length;
+---
+<dialog id="detail" aria-label="Details"><button class="back">Back</button><div class="held" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><div class="page" tabindex="-1">{weapons.filter((w) => w.id !== 'certs').map((w) => (
+  <div data-id={w.id} hidden><h3>{w.title}</h3>{w.mark && <p class="fine">{w.mark}</p>}{w.id === 'languages' ? <><ul class="langs">{languages.map(([n, v]) => <li title={notes[n]}><span>{n}</span><i class="pips" style={`--v:${v}`} role="img" aria-label={`${v} out of 10`}></i></li>)}</ul><p class="fine">Self-rated, out of 10.</p></> : <p>{w.items}</p>}<Rows rows={w.rows} /></div>
+))}{projects.map((p, i) => (
+  <div data-id={`p${i}`} hidden><h3>{p.name}</h3><p class="fine">{long[p.id].meta.replace(/ · /g, ', ')}</p><p>{long[p.id].summary}</p><Rows rows={long[p.id].facts} /><p class="gos">{p.live && <a class="go" target="_blank" rel="noopener" href={p.live[1]}>{p.live[0]}</a>}<a class="go soft" target="_blank" rel="noopener" href={p.code}>Read the code</a></p></div>
+))}<div data-id="school" hidden><h3>Training</h3><p class="fine">BS Information Technology, Saint Louis University. {courses('cleared')} major courses done, {courses('active')} this semester.</p><div class="term"><h4>On my own</h4><Rows rows={self.map((x) => [x.title, x.note])} /></div>{terms.filter((t) => t.quests.length).reverse().map((t) => (
+  <div class="term"><h4>{t.label}{t.status === 'active' && ', now'}</h4>{t.status === 'active' ? <p>{t.quests.map((q) => q.name).join(', ')}</p> : <Rows rows={t.quests.map((q) => [q.name, q.learned ?? ''])} />}</div>
+))}</div><div data-id="lore" hidden><h3>My worlds</h3>{lore.map((l) => (
+  <div class="term"><h4>{l.name}</h4><p class="fine">{l.epithet}, {l.year?.replace('Since', 'since')}</p><p>{l.hook}</p><Rows rows={l.specs.map((x) => [x.label, x.value])} /></div>
+))}<p class="fine">Three more files are still sealed.</p></div></div></dialog>

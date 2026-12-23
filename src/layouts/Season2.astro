@@ -1,0 +1,53 @@
+---
+import '../season2/season2.css';
+import { profile, githubUrl } from '../data/profile';
+
+const title = 'El. Steven D. Cruz, full-stack developer';
+const description = 'Third-year IT student and full-stack developer in Baguio, Philippines, moving into AI engineering. Looking for an internship.';
+
+const base = Astro.site ?? Astro.url; // the live domain on Vercel (see astro.config.mjs)
+const canonical = new URL(Astro.url.pathname, base);
+const ogImage = new URL('/og.png', base); // public/og.png, 1200×630
+
+// Structured data for search engines (schema.org Person), the same as in Base.astro.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: ['El', profile.github],
+  jobTitle: profile.title,
+  description,
+  url: new URL('/', base).href,
+  image: ogImage.href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: profile.school },
+  knowsAbout: ['Full-stack web development', 'Java', 'TypeScript', 'Python', 'AI engineering', 'Worldbuilding'],
+  sameAs: [githubUrl, profile.linkedin, profile.fiverr],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a1a21" />
+    <link rel="canonical" href={canonical} />
+    <!-- proves to Google Search Console that this site is mine -->
+    <meta name="google-site-verification" content="rLhTxE2LuhBxR7rQNvN-fVA_5dBVP1h4zZWL4IuBQGQ" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/s2/fonts/imbue.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/s2/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

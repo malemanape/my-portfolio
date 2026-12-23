@@ -1,0 +1,10 @@
+---
+import { projects } from '../../season2/data';
+---
+<section class="act" id="top" aria-label="Introduction">
+  <div class="plate" id="p0"><h1>El. Steven <br class="ph">D. Cruz</h1><p class="role">Full-stack developer, moving into AI engineering. <b>Looking for an internship.</b></p>
+    <p class="sub">Third-year IT student in Baguio, Philippines. <br>Java, Python and TypeScript, mostly back end.</p>
+    <p class="gos"><a class="go" href="#projects">See my projects</a><a class="go soft" href="mailto:dev.malemanape@gmail.com">Email me</a></p></div>
+  <p id="cue">Follow the spark</p>
+  <div id="gears">{projects.map((p) => <button aria-label={`See ${p.name}: ${p.line}`}><span>{p.name}</span></button>)}</div>
+</section>

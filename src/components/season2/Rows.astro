@@ -1,0 +1,7 @@
+---
+interface Props {
+  rows: [string, string][];
+}
+const { rows } = Astro.props;
+---
+<dl>{rows.map(([term, text]) => <div><dt>{term}</dt><dd>{text.replace(/ · /g, ', ')}</dd></div>)}</dl>

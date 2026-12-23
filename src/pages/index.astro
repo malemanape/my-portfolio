@@ -1,29 +1,32 @@
 ---
 /**
- * The page climbs like a story: the character intro, the quick facts,
- * the Character file (with Projects as the peak), then the way down:
- * a pause, the longer story, the GitHub record, and the invitation.
- * <Climb /> is the little mountain map in the corner that El walks as you scroll.
+ * Season 2: one drawn scene (#stage) behind the page, staged by the scroll.
+ * Five places in order: the opening, projects, about, stack, contact.
+ * season2/app.ts and season2.css depend on the ids, classes and element order.
  */
-import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import CharacterCard from '../components/CharacterCard.astro';
-import CharacterFile from '../components/CharacterFile.astro';
-import Tagline from '../components/Tagline.astro';
-import About from '../components/About.astro';
-import TrustHistory from '../components/TrustHistory.astro';
-import Contact from '../components/Contact.astro';
-import Climb from '../components/Climb.astro';
-import Shortcuts from '../components/Shortcuts.astro';
+import Season2 from '../layouts/Season2.astro';
+import Header from '../components/season2/Header.astro';
+import Opening from '../components/season2/Opening.astro';
+import Projects from '../components/season2/Projects.astro';
+import About from '../components/season2/About.astro';
+import Stack from '../components/season2/Stack.astro';
+import Contact from '../components/season2/Contact.astro';
+import Dialog from '../components/season2/Dialog.astro';
 ---
-<Base intro>
-  <Hero />
-  <CharacterCard />
-  <CharacterFile />
-  <Tagline />
-  <About />
-  <TrustHistory />
-  <Contact />
-  <Climb />
-  <Shortcuts />
-</Base>
+<Season2>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <Header />
+  <p id="line" aria-hidden="true"><span></span></p>
+  <div id="flash" aria-hidden="true"></div>
+  <main>
+    <Opening />
+    <Projects />
+    <About />
+    <Stack />
+    <Contact />
+  </main>
+  <button id="bell" aria-label="Ring the bell"></button>
+  <Dialog />
+  <script>import '../season2/app';</script>
+</Season2>

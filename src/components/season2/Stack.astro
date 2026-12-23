@@ -1,0 +1,28 @@
+---
+import { certs } from '../../season2/data';
+import { weapons } from '../../season2/more';
+import hang from '../../season2/hang.json';
+
+const SWAY = [1.5, -2.1, 2.6, -2.2, 1.2];
+// Each weapon with its size and where it hangs (x, y, and the angle of every fork), in centimetres
+const sizes: Record<string, { w: number; h: number; x: number; y: number; pts?: number[][] }> = hang;
+const rack = weapons.slice(0, 5).map((w) => {
+  const id = w.img.slice(3), a = sizes[id];
+  return {
+    ...w, a,
+    dx: id === 'axe' ? 6 : 0,
+    src: `/s2/s/${id === 'guns' ? w.img : 'w10_' + id}.webp`,
+    hook: id === 'great' || id === 'zwei' ? id : 'thin',
+    forks: (a.pts ?? [[a.x, a.y, 0]]).map(([x, , r]) => `--fx:${(x - a.x).toFixed(2)};--fr:${r}deg`),
+  };
+});
+---
+<section class="act" id="stack">
+  <div class="hold"><h2 class="sr">Stack</h2>
+    <div class="beat rackbeat" data-span="2"><div class="shelf"><div class="hoist"><div class="rack"><div class="rail" aria-hidden="true"><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i></div><ul>{rack.map((w, i) => (
+      <li style={`--w:${w.a.w};--h:${w.a.h};--ax:${w.a.x};--ay:${w.a.y};--dx:${w.dx};--sway:${SWAY[i]}deg`}>{w.forks.map((f) => <img class="fork" src={`/s2/s/w10_hook_${w.hook}.webp`} alt="" style={f}>)}<button class="weap" data-more={w.id} data-up={`/s2/s/${w.img}.webp`} data-h={w.a.h} aria-haspopup="dialog" aria-label={`${w.name}: ${w.items}`}><img src={w.src} alt=""></button>{w.forks.map((f) => <img class="fork" src={`/s2/s/w10_hookf_${w.hook}.webp`} alt="" style={f}>)}</li>
+    ))}</ul></div></div><div class="dusk"></div><ul class="labs">{rack.map((w, i) => <li aria-hidden="true" style={`--i:${i}`}><b>{w.name}</b> <span>{w.items}</span></li>)}</ul></div></div>
+    <div class="beat anvil"><div class="dusk"></div><button id="strike" aria-label="Strike the blade"><span>Strike the blade</span></button><div><h3 class="big sm say">AI, still on the anvil</h3><ul class="runes say"><li>RAG</li><li>Ollama</li><li>Claude API</li><li>pgvector</li></ul><p class="say">Just starting out, and learning it properly. Two builds are out: Merlin, my AI desktop companion, and Ariadne, my first RAG app.</p><p class="gos say"><button class="go" data-more="ai" aria-haspopup="dialog">What I’m studying</button></p></div></div>
+    <div class="beat wall"><div class="dusk"></div><div class="sheet say" aria-hidden="true"><img class="scroll" src="/s2/s/w6_certs.webp" alt="">{certs.map((_, i) => <img class="real" src={`/s2/c/c${i}.webp`} alt="">)}</div><div><h3 class="big sm say">Certificates</h3><ul class="seals">{certs.map(([name, issuer, url]) => <li class="say"><a target="_blank" rel="noopener" href={url}>{name} <span>{issuer}</span></a></li>)}</ul></div></div>
+  </div>
+</section>
